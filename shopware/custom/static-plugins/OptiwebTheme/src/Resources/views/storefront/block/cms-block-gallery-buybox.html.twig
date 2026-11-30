@@ -6,12 +6,14 @@
    be moved — instead a mobile-only copy is emitted here, ahead of the media column,
    and the panel's copy is hidden below `lg` (see pages/_product.scss). Exactly one is
    displayed at any width, and `display:none` keeps the other out of the accessibility
-   tree, so screen readers still announce a single H1. #}
+   tree. The copy is a `div` with an ARIA heading role, not a second `<h1>`, so the
+   markup (what crawlers and SEO tools count) has exactly one H1, while screen readers
+   on a phone still hear a level-1 heading. #}
 {% block block_gallery_buybox_column_left %}
     {% if page.product is defined and page.product.translated.name %}
-        <h1 class="product-detail-name product-detail-name--mobile d-lg-none">
+        <div class="product-detail-name product-detail-name--mobile d-lg-none" role="heading" aria-level="1">
             {{ page.product.translated.name }}
-        </h1>
+        </div>
     {% endif %}
 
     {{ parent() }}

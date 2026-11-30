@@ -6,6 +6,9 @@
  #
  # Google only accepts shippingDetails with a concrete rate, so without a configured
  # delivery price the block is printed only where delivery is free (price >= threshold).
+ # The threshold is `freeShippingThreshold`, the same field the top bar and the cart
+ # show, so the promise to Google can't drift from the one shown to shoppers. Keep it
+ # equal to the free row of the shipping method's price matrix.
  #
  # Params: product (SalesChannelProductEntity)
  #}
@@ -16,8 +19,8 @@
 
     {% set price = product.calculatedPrices|length ? product.calculatedPrices.first.unitPrice : product.calculatedPrice.unitPrice %}
     {% set rate = (cfg.schemaShippingRate ?? '')|trim|replace({ ',': '.' }) %}
-    {% set freeFrom = (cfg.schemaFreeShippingFrom ?? '60')|trim|replace({ ',': '.' }) %}
-    {% if freeFrom is not same as('') and price >= freeFrom %}
+    {% set freeFrom = (cfg.freeShippingThreshold ?? '')|trim|replace({ ',': '.' }) %}
+    {% if freeFrom matches '/^\\d+(\\.\\d+)?$/' and freeFrom > 0 and price >= freeFrom %}
         {% set rate = '0' %}
     {% endif %}
 

@@ -170,16 +170,8 @@ Fr 08:00-14:00</defaultValue>
             <name>schemaShippingRate</name>
             <label>Cena standardne dostave (EUR, z DDV)</label>
             <label lang="en-GB">Standard delivery price (EUR, gross)</label>
-            <helpText>Za Google »shippingDetails«. Prazno = dostava se izpiše le pri izdelkih nad mejo za brezplačno dostavo.</helpText>
-            <helpText lang="en-GB">For Google's "shippingDetails". Empty = shipping is only published on products above the free-delivery threshold.</helpText>
-        </input-field>
-        <input-field type="text" cache-relevant="true">
-            <name>schemaFreeShippingFrom</name>
-            <label>Brezplačna dostava od (EUR)</label>
-            <label lang="en-GB">Free delivery from (EUR)</label>
-            <helpText>Prazno = brez brezplačne dostave.</helpText>
-            <helpText lang="en-GB">Empty = no free delivery.</helpText>
-            <defaultValue>60</defaultValue>
+            <helpText>Za Google »shippingDetails«. Meja za brezplačno dostavo je »Prag za brezplačno dostavo« zgoraj. Prazno = dostava se izpiše le pri izdelkih nad to mejo.</helpText>
+            <helpText lang="en-GB">For Google's "shippingDetails". The free-delivery limit is the "Free shipping threshold" field above. Empty = shipping is only published on products above that limit.</helpText>
         </input-field>
         <input-field type="text" cache-relevant="true">
             <name>schemaHandlingDays</name>
