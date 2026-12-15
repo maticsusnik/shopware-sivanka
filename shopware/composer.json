@@ -10,7 +10,7 @@
         "optiweb/sync": "*",
         "optiweb/theme": "^1.0",
         "shopware/administration": "*",
-        "shopware/core": "v6.7.17.0",
+        "shopware/core": "v6.7.17.1",
         "shopware/elasticsearch": "*",
         "shopware/storefront": "*",
         "store.shopware.com/stripepaymentsapp": "^1.5",

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "db8e284416b8ce40576f04a4734d7436",
+    "content-hash": "a0fd9883cac4ede1ec3fa0d750a6744d",
     "packages": [
         {
             "name": "async-aws/core",
@@ -6585,16 +6585,16 @@
         },
         {
             "name": "shopware/administration",
-            "version": "v6.7.17.0",
+            "version": "v6.7.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopware/administration.git",
-                "reference": "fcd9ad3249d79f24bbf877c953388dcbcee496dc"
+                "reference": "2242db47020fd2f965c85f1157310cebf7dd5ad9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopware/administration/zipball/fcd9ad3249d79f24bbf877c953388dcbcee496dc",
-                "reference": "fcd9ad3249d79f24bbf877c953388dcbcee496dc",
+                "url": "https://api.github.com/repos/shopware/administration/zipball/2242db47020fd2f965c85f1157310cebf7dd5ad9",
+                "reference": "2242db47020fd2f965c85f1157310cebf7dd5ad9",
                 "shasum": ""
             },
             "require": {
@@ -6607,7 +6607,7 @@
                 "phpseclib/phpseclib": "^3.0",
                 "psr/clock": "^1.0.0",
                 "psr/http-message": "^1.1 || ^2.0",
-                "shopware/core": "v6.7.17.0",
+                "shopware/core": "v6.7.17.1",
                 "symfony/asset": "~7.4.0",
                 "symfony/cache": "~7.4.12",
                 "symfony/cache-contracts": "~3.6.0",
@@ -6655,11 +6655,11 @@
                 "docs": "https://developer.shopware.com",
                 "forum": "https://forum.shopware.com",
                 "issues": "https://github.com/shopware/shopware/issues",
-                "source": "https://github.com/shopware/administration/tree/v6.7.17.0",
+                "source": "https://github.com/shopware/administration/tree/v6.7.17.1",
                 "wiki": "https://developer.shopware.com"
             },
-            "time": "2026-12-07T09:08:54+00:00",
-            "published-time": "2026-12-07T09:09:16+00:00"
+            "time": "2026-12-15T10:06:45+00:00",
+            "published-time": "2026-12-15T10:07:09+00:00"
         },
         {
             "name": "shopware/conflicts",
@@ -6701,16 +6701,16 @@
         },
         {
             "name": "shopware/core",
-            "version": "v6.7.17.0",
+            "version": "v6.7.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopware/core.git",
-                "reference": "18b3c01ffd913ae0da431cffde7f470a4177ba13"
+                "reference": "fa81bd26bcf63ab9b4341f5f55a5d1098d1567d8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopware/core/zipball/18b3c01ffd913ae0da431cffde7f470a4177ba13",
-                "reference": "18b3c01ffd913ae0da431cffde7f470a4177ba13",
+                "url": "https://api.github.com/repos/shopware/core/zipball/fa81bd26bcf63ab9b4341f5f55a5d1098d1567d8",
+                "reference": "fa81bd26bcf63ab9b4341f5f55a5d1098d1567d8",
                 "shasum": ""
             },
             "require": {
@@ -6879,24 +6879,24 @@
                 "docs": "https://developer.shopware.com",
                 "forum": "https://forum.shopware.com",
                 "issues": "https://github.com/shopware/shopware/issues",
-                "source": "https://github.com/shopware/core/tree/v6.7.17.0",
+                "source": "https://github.com/shopware/core/tree/v6.7.17.1",
                 "wiki": "https://developer.shopware.com"
             },
-            "time": "2026-12-03T08:30:13+00:00",
-            "published-time": "2026-12-07T09:09:56+00:00"
+            "time": "2026-12-04T10:12:48+00:00",
+            "published-time": "2026-12-15T10:07:31+00:00"
         },
         {
             "name": "shopware/elasticsearch",
-            "version": "v6.7.17.0",
+            "version": "v6.7.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopware/elasticsearch.git",
-                "reference": "ff85831870fc53654b1343086d72b3ec2163d264"
+                "reference": "dcec9a2d115c7c00b39ff14dad1f7f06fa25f8fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopware/elasticsearch/zipball/ff85831870fc53654b1343086d72b3ec2163d264",
-                "reference": "ff85831870fc53654b1343086d72b3ec2163d264",
+                "url": "https://api.github.com/repos/shopware/elasticsearch/zipball/dcec9a2d115c7c00b39ff14dad1f7f06fa25f8fe",
+                "reference": "dcec9a2d115c7c00b39ff14dad1f7f06fa25f8fe",
                 "shasum": ""
             },
             "require": {
@@ -6912,7 +6912,7 @@
                 "psr/http-client": "^1.0.3",
                 "psr/http-message": "^1.1 || ^2.0",
                 "psr/log": "^3.0.0",
-                "shopware/core": "v6.7.17.0",
+                "shopware/core": "v6.7.17.1",
                 "shyim/opensearch-php-dsl": "^1.1.4",
                 "symfony/config": "~7.4.23",
                 "symfony/console": "~7.4.0",
@@ -6946,24 +6946,24 @@
                 "docs": "https://developer.shopware.com",
                 "forum": "https://forum.shopware.com",
                 "issues": "https://github.com/shopware/shopware/issues/",
-                "source": "https://github.com/shopware/elasticsearch/tree/v6.7.17.0",
+                "source": "https://github.com/shopware/elasticsearch/tree/v6.7.17.1",
                 "wiki": "https://developer.shopware.com"
             },
-            "time": "2026-12-07T09:08:42+00:00",
-            "published-time": "2026-12-07T09:08:50+00:00"
+            "time": "2026-12-15T10:06:12+00:00",
+            "published-time": "2026-12-15T10:06:19+00:00"
         },
         {
             "name": "shopware/storefront",
-            "version": "v6.7.17.0",
+            "version": "v6.7.17.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/shopware/storefront.git",
-                "reference": "cb919f908cfec78a63859478725352fc222145cc"
+                "reference": "d03108f06c539f31eb507f1fd2094b8d44979524"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/shopware/storefront/zipball/cb919f908cfec78a63859478725352fc222145cc",
-                "reference": "cb919f908cfec78a63859478725352fc222145cc",
+                "url": "https://api.github.com/repos/shopware/storefront/zipball/d03108f06c539f31eb507f1fd2094b8d44979524",
+                "reference": "d03108f06c539f31eb507f1fd2094b8d44979524",
                 "shasum": ""
             },
             "require": {
@@ -6979,7 +6979,7 @@
                 "psr/http-client": "^1.0.3",
                 "psr/log": "^3.0.0",
                 "scssphp/scssphp": "v1.12.0",
-                "shopware/core": "v6.7.17.0",
+                "shopware/core": "v6.7.17.1",
                 "symfony/asset": "~7.4.0",
                 "symfony/cache": "~7.4.12",
                 "symfony/cache-contracts": "~3.6.0",
@@ -7034,11 +7034,11 @@
                 "docs": "https://developer.shopware.com",
                 "forum": "https://forum.shopware.com",
                 "issues": "https://github.com/shopware/shopware/issues",
-                "source": "https://github.com/shopware/storefront/tree/v6.7.17.0",
+                "source": "https://github.com/shopware/storefront/tree/v6.7.17.1",
                 "wiki": "https://developer.shopware.com"
             },
-            "time": "2026-12-07T09:10:02+00:00",
-            "published-time": "2026-12-07T09:10:14+00:00"
+            "time": "2026-12-15T10:07:49+00:00",
+            "published-time": "2026-12-15T10:08:03+00:00"
         },
         {
             "name": "shyim/opensearch-php-dsl",
