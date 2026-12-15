@@ -1,0 +1,362 @@
+/*
+ * Popup banners (OptiwebPopupBanners) — `component/popup-banner/banner.html.twig`.
+ *
+ * Every colour, radius and shadow is a `--ow-popup-banner-*` custom property defaulting to
+ * the theme's Shopware/Bootstrap variables, so the plugin looks at home in any theme and a
+ * theme matches it to its own design by setting the properties on `.ow-popup-banner`
+ * (PAM Viličar: OptiwebTheme `components/_popup-banner.scss`).
+ *
+ *     colour scheme   --light (default) · --dark · --brand
+ *     size            --s 360px · --m 560px · --l 800px  (corners and centre; bars are full width)
+ *     position        --above-header (in the page flow) · --bottom-bar · --center (modal)
+ *                     · --top-left · --top-right · --bottom-left · --bottom-right
+ *
+ * On a phone every corner banner becomes a full-width sheet at its edge: a 360px card in a
+ * corner of a 390px screen is a card with a 15px gap, which reads as a mistake.
+ */
+
+.ow-popup-banner {
+    --ow-popup-banner-bg: #{$white};
+    --ow-popup-banner-color: #{$sw-text-color};
+    --ow-popup-banner-muted: #{$gray-600};
+    --ow-popup-banner-accent: #{$sw-color-brand-primary};
+    --ow-popup-banner-accent-color: #{$white};
+    --ow-popup-banner-accent-hover: #{darken($sw-color-brand-primary, 8%)};
+    --ow-popup-banner-border: #{$border-color};
+    --ow-popup-banner-radius: #{$border-radius-lg};
+    --ow-popup-banner-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    --ow-popup-banner-backdrop: rgba(0, 0, 0, 0.5);
+    --ow-popup-banner-width: 560px;
+    --ow-popup-banner-gap: 16px;
+    --ow-popup-banner-z: 1070;
+
+    color: var(--ow-popup-banner-color);
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    &--s { --ow-popup-banner-width: 360px; }
+    &--m { --ow-popup-banner-width: 560px; }
+    &--l { --ow-popup-banner-width: 800px; }
+
+    &--dark {
+        --ow-popup-banner-bg: #{$gray-900};
+        --ow-popup-banner-color: #{$white};
+        --ow-popup-banner-muted: #{$gray-400};
+        --ow-popup-banner-border: transparent;
+    }
+
+    &--brand {
+        --ow-popup-banner-bg: var(--ow-popup-banner-accent);
+        --ow-popup-banner-color: var(--ow-popup-banner-accent-color);
+        --ow-popup-banner-muted: var(--ow-popup-banner-accent-color);
+        --ow-popup-banner-border: transparent;
+    }
+
+    /* ---- the box -------------------------------------------------------------------- */
+
+    &__panel {
+        position: relative;
+        background-color: var(--ow-popup-banner-bg);
+        color: var(--ow-popup-banner-color);
+    }
+
+    &__inner {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: calc(var(--ow-popup-banner-radius) * 0.6);
+        object-fit: cover;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0;
+        padding-right: 28px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    &__content {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+
+    &__button.btn {
+        --bs-btn-bg: var(--ow-popup-banner-accent);
+        --bs-btn-border-color: var(--ow-popup-banner-accent);
+        --bs-btn-color: var(--ow-popup-banner-accent-color);
+        --bs-btn-hover-bg: var(--ow-popup-banner-accent-hover);
+        --bs-btn-hover-border-color: var(--ow-popup-banner-accent-hover);
+        --bs-btn-hover-color: var(--ow-popup-banner-accent-color);
+        margin-top: 4px;
+    }
+
+    /* On the brand scheme the button would vanish into the background: invert it. */
+    &--brand &__button.btn {
+        --bs-btn-bg: var(--ow-popup-banner-accent-color);
+        --bs-btn-border-color: var(--ow-popup-banner-accent-color);
+        --bs-btn-color: var(--ow-popup-banner-accent);
+        --bs-btn-hover-bg: var(--ow-popup-banner-accent-color);
+        --bs-btn-hover-border-color: var(--ow-popup-banner-accent-color);
+        --bs-btn-hover-color: var(--ow-popup-banner-accent-hover);
+    }
+
+    &__close {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ow-popup-banner-muted);
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--ow-popup-banner-color);
+            background-color: rgba(127, 127, 127, 0.15);
+        }
+    }
+
+    /* ---- floating card: corners and centre ------------------------------------------ */
+
+    &--center &__panel,
+    &--top-left &__panel,
+    &--top-right &__panel,
+    &--bottom-left &__panel,
+    &--bottom-right &__panel {
+        width: min(var(--ow-popup-banner-width), calc(100vw - 2 * var(--ow-popup-banner-gap)));
+        max-height: calc(100vh - 2 * var(--ow-popup-banner-gap));
+        overflow-y: auto;
+        padding: 24px;
+        border: 1px solid var(--ow-popup-banner-border);
+        border-radius: var(--ow-popup-banner-radius);
+        box-shadow: var(--ow-popup-banner-shadow);
+    }
+
+    &--l &__inner {
+        @include media-breakpoint-up(md) {
+            &:has(.ow-popup-banner__image) {
+                flex-direction: row;
+                align-items: center;
+                gap: 24px;
+
+                .ow-popup-banner__image {
+                    width: 45%;
+                    flex-shrink: 0;
+                }
+            }
+        }
+    }
+
+    &--top-left,
+    &--top-right,
+    &--bottom-left,
+    &--bottom-right {
+        position: fixed;
+        z-index: var(--ow-popup-banner-z);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        opacity: 0;
+        transform: translateY(12px);
+
+        &.is--open {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    &--top-left { top: var(--ow-popup-banner-gap); left: var(--ow-popup-banner-gap); }
+    &--top-right { top: var(--ow-popup-banner-gap); right: var(--ow-popup-banner-gap); }
+    &--bottom-left { bottom: var(--ow-popup-banner-gap); left: var(--ow-popup-banner-gap); }
+    &--bottom-right { bottom: var(--ow-popup-banner-gap); right: var(--ow-popup-banner-gap); }
+
+    &--center {
+        position: fixed;
+        inset: 0;
+        z-index: var(--ow-popup-banner-z);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--ow-popup-banner-gap);
+        transition: opacity 0.2s ease;
+        opacity: 0;
+
+        &.is--open {
+            opacity: 1;
+        }
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background-color: var(--ow-popup-banner-backdrop);
+    }
+
+    /* ---- bars: above the header and at the bottom ----------------------------------- */
+
+    &--above-header &__panel,
+    &--bottom-bar &__panel {
+        padding: 10px 0;
+    }
+
+    &--above-header &__inner,
+    &--bottom-bar &__inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 16px;
+        padding-right: 44px;
+        text-align: center;
+    }
+
+    &--above-header &__image,
+    &--bottom-bar &__image {
+        width: auto;
+        max-height: 36px;
+        border-radius: 0;
+    }
+
+    &--above-header &__body,
+    &--bottom-bar &__body {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 12px;
+    }
+
+    &--above-header &__title,
+    &--bottom-bar &__title {
+        padding-right: 0;
+        font-size: 0.9375rem;
+    }
+
+    &--above-header &__content,
+    &--bottom-bar &__content {
+        font-size: 0.875rem;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &--above-header &__button.btn,
+    &--bottom-bar &__button.btn {
+        --bs-btn-padding-y: 4px;
+        --bs-btn-padding-x: 14px;
+        --bs-btn-font-size: 0.8125rem;
+        margin-top: 0;
+    }
+
+    &--above-header &__close,
+    &--bottom-bar &__close {
+        top: 50%;
+        right: 8px;
+        transform: translateY(-50%);
+    }
+
+    /* A light bar would melt into a white header: give it the page's soft grey instead. */
+    &--above-header.ow-popup-banner--light,
+    &--bottom-bar.ow-popup-banner--light {
+        --ow-popup-banner-bg: #{$gray-100};
+    }
+
+    &--bottom-bar {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: var(--ow-popup-banner-z);
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+        transition: transform 0.25s ease;
+        transform: translateY(100%);
+
+        &.is--open {
+            transform: none;
+        }
+    }
+
+    /* ---- phones: corners become full-width sheets ----------------------------------- */
+
+    @include media-breakpoint-down(sm) {
+        &--top-left,
+        &--top-right,
+        &--bottom-left,
+        &--bottom-right {
+            right: 0;
+            left: 0;
+        }
+
+        &--top-left,
+        &--top-right {
+            top: 0;
+        }
+
+        &--bottom-left,
+        &--bottom-right {
+            bottom: 0;
+        }
+
+        &--top-left &__panel,
+        &--top-right &__panel,
+        &--bottom-left &__panel,
+        &--bottom-right &__panel {
+            width: 100%;
+            max-height: 70vh;
+            border-radius: 0;
+        }
+
+        &--bottom-left &__panel,
+        &--bottom-right &__panel {
+            border-top-left-radius: var(--ow-popup-banner-radius);
+            border-top-right-radius: var(--ow-popup-banner-radius);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &.is--open {
+            transition: none;
+            transform: none;
+        }
+    }
+}
+
+body.ow-popup-banner-open {
+    overflow: hidden;
+}

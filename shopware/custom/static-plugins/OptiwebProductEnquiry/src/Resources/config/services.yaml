@@ -14,6 +14,13 @@ services:
     tags:
       - { name: shopware.cms.data_resolver }
 
+  OptiwebProductEnquiry\Subscriber\WithdrawalSubscriber:
+    arguments:
+      $productEnquiryRepository: '@product_enquiry.repository'
+      $logger: '@logger'
+    tags:
+      - { name: kernel.event_subscriber }
+
   OptiwebProductEnquiry\Controller\ProductEnquiryController:
     public: true
     autoconfigure: true

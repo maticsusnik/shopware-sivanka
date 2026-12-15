@@ -42,6 +42,9 @@ class ProductEnquiryDefinition extends EntityDefinition
         return new FieldCollection([
             (new IdField('id', 'id'))->addFlags(new Required(), new PrimaryKey()),
             (new FkField('sales_channel_id', 'salesChannelId', SalesChannelDefinition::class))->addFlags(new Required()),
+            // See ProductEnquiryEntity::TYPE_*; the database defaults it to a product enquiry.
+            new StringField('type', 'type', 32),
+            new StringField('order_number', 'orderNumber'),
             (new StringField('first_name', 'firstName'))->addFlags(new Required()),
             (new StringField('last_name', 'lastName'))->addFlags(new Required()),
             (new EmailField('email', 'email'))->addFlags(new Required()),
@@ -49,8 +52,9 @@ class ProductEnquiryDefinition extends EntityDefinition
             // The first line is mirrored onto these columns so the admin list and
             // the historical rows keep working; `lines` is the real product set.
             new FkField('product_id', 'productId', ProductDefinition::class),
-            (new StringField('product_name', 'productName'))->addFlags(new Required()),
-            (new StringField('product_number', 'productNumber'))->addFlags(new Required()),
+            // Empty on a contract withdrawal, which names an order instead of products.
+            new StringField('product_name', 'productName'),
+            new StringField('product_number', 'productNumber'),
             new StringField('product_option', 'productOption'),
             (new IntField('quantity', 'quantity'))->addFlags(new Required()),
             (new IntField('product_count', 'productCount'))->addFlags(new Required()),

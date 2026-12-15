@@ -15,6 +15,17 @@
             v-model:value="searchTerm"
             @search-term-change="onSearch"
         />
+        {# Changing the filter reloads the rows, which would drop unsaved checkboxes #}
+        <mt-select
+            class="optiweb-product-enquiry-list__type-filter"
+            :model-value="typeFilter"
+            :options="typeOptions"
+            :placeholder="$t('optiwebProductEnquiry.admin.list.allTypes')"
+            :disabled="isEditing"
+            show-clearable-button
+            small
+            @update:model-value="onTypeFilterChange"
+        />
         <template v-if="isEditing">
             <mt-button variant="secondary" :disabled="isSaving" @click="onCancelEdit">
                 {{ $t('global.default.cancel') }}
@@ -65,6 +76,15 @@
             <template #column-createdAt="{ item }">
                 <span :class="{ 'optiweb-product-enquiry-list__muted': isDone(item) }">{{ formatDate(item.createdAt) }}</span>
             </template>
+            <template #column-type="{ item }">
+                <sw-label
+                    :variant="isWithdrawal(item) ? 'warning' : 'info'"
+                    appearance="pill"
+                    size="small"
+                >
+                    {{ $t(`optiwebProductEnquiry.admin.type.${isWithdrawal(item) ? 'withdrawal' : 'product'}`) }}
+                </sw-label>
+            </template>
             <template #column-firstName="{ item }">
                 <span :class="{ 'optiweb-product-enquiry-list__muted': isDone(item) }">{{ item.firstName }} {{ item.lastName }}</span>
             </template>
@@ -72,7 +92,10 @@
                 <span :class="{ 'optiweb-product-enquiry-list__muted': isDone(item) }">{{ item.email }}</span>
             </template>
             <template #column-productName="{ item }">
-                <span :class="{ 'optiweb-product-enquiry-list__muted': isDone(item) }">{{ item.productName }}</span>
+                <span :class="{ 'optiweb-product-enquiry-list__muted': isDone(item) }">
+                    <template v-if="isWithdrawal(item)">{{ $t('optiwebProductEnquiry.admin.list.order', { number: item.orderNumber }) }}</template>
+                    <template v-else>{{ item.productName }}</template>
+                </span>
                 <sw-label
                     v-if="item.productCount > 1"
                     appearance="pill"
@@ -82,7 +105,7 @@
                 </sw-label>
             </template>
             <template #column-quantity="{ item }">
-                <template v-if="item.productCount > 1">&mdash;</template>
+                <template v-if="isWithdrawal(item) || item.productCount > 1">&mdash;</template>
                 <template v-else>{{ item.quantity }}</template>
             </template>
 

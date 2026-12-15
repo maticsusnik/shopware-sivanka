@@ -1,0 +1,38 @@
+{
+    "name": "optiweb/popup-banners",
+    "description": "Popup and bar banners the shop edits in the Administration: several banners, schedule, placement, size and where they show",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "~6.7.0",
+        "shopware/storefront": "~6.7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "OptiwebPopupBanners\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OptiwebPopupBanners\\Test\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Optiweb",
+            "homepage": "https://www.optiweb.com"
+        }
+    ],
+    "extra": {
+        "shopware-plugin-class": "OptiwebPopupBanners\\OptiwebPopupBanners",
+        "label": {
+            "en-GB": "Optiweb Popup Banners",
+            "sl-SI": "Optiweb Popup bannerji"
+        },
+        "description": {
+            "en-GB": "Popup and bar banners with schedule, placement and page targeting",
+            "sl-SI": "Popup bannerji in trakovi z obdobjem, pozicijo in izbiro strani"
+        }
+    }
+}

@@ -899,6 +899,6 @@
     }
   },
   "revocationRequest": {
-    "privacyNoticeTextModal": "Naša politika zasebnosti je na voljo %privacyModalTagOpen%tukaj%privacyModalTagClose%."
+    "privacyNoticeTextModal": "Kako ravnamo z vašimi podatki, preberite v %privacyModalTagOpen%politiki zasebnosti%privacyModalTagClose%."
   }
 }

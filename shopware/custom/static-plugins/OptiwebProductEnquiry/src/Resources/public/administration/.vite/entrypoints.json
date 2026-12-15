@@ -3,13 +3,13 @@
   "entryPoints": {
     "optiweb-product-enquiry": {
       "css": [
-        "/bundles/optiwebproductenquiry/administration/assets/optiweb-product-enquiry-LuUiJ1wD.css"
+        "/bundles/optiwebproductenquiry/administration/assets/optiweb-product-enquiry-DI3AyE_M.css"
       ],
       "dynamic": [
-        "/bundles/optiwebproductenquiry/administration/assets/en-GB-BURAhIs1.js"
+        "/bundles/optiwebproductenquiry/administration/assets/en-GB--bvFAIWy.js"
       ],
       "js": [
-        "/bundles/optiwebproductenquiry/administration/assets/optiweb-product-enquiry-Dk9O7jEe.js"
+        "/bundles/optiwebproductenquiry/administration/assets/optiweb-product-enquiry-DTiI8KAG.js"
       ],
       "legacy": false,
       "preload": []

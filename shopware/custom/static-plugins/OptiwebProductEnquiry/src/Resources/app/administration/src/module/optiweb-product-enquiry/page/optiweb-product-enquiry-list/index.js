@@ -4,6 +4,9 @@ import './optiweb-product-enquiry-list.scss';
 
 const { Criteria } = Shopware.Data;
 
+// Sent from the "Odstop od pogodbe" page; names an order, not products
+const TYPE_WITHDRAWAL = 'withdrawal';
+
 const STATUS_DONE = 'done';
 // An enquiry that is "un-done" goes back to read, not new: someone has seen it
 const STATUS_OPEN = 'read';
@@ -24,6 +27,8 @@ Shopware.Component.register('optiweb-product-enquiry-list', {
         const sortBy = ref('createdAt');
         const sortDirection = ref('DESC');
         const searchTerm = ref('');
+        // null shows every type
+        const typeFilter = ref(null);
         const selection = ref({});
         // Ids waiting for delete confirmation; null when no modal is open
         const deleteIds = ref(null);
@@ -41,6 +46,7 @@ Shopware.Component.register('optiweb-product-enquiry-list', {
             sortBy,
             sortDirection,
             searchTerm,
+            typeFilter,
             selection,
             deleteIds,
             isEditing,
@@ -62,7 +68,11 @@ Shopware.Component.register('optiweb-product-enquiry-list', {
                     Criteria.contains('email', this.searchTerm),
                     Criteria.contains('firstName', this.searchTerm),
                     Criteria.contains('lastName', this.searchTerm),
+                    Criteria.contains('orderNumber', this.searchTerm),
                 ]));
+            }
+            if (this.typeFilter) {
+                criteria.addFilter(Criteria.equals('type', this.typeFilter));
             }
             return criteria;
         },
@@ -71,11 +81,19 @@ Shopware.Component.register('optiweb-product-enquiry-list', {
             return [
                 { property: 'status', label: this.$t('optiwebProductEnquiry.admin.list.columns.done'), sortable: true, width: '80px', align: 'center' },
                 { property: 'createdAt', label: this.$t('optiwebProductEnquiry.admin.list.columns.date'), sortable: true },
+                { property: 'type', label: this.$t('optiwebProductEnquiry.admin.list.columns.type'), sortable: true },
                 { property: 'firstName', label: this.$t('optiwebProductEnquiry.admin.list.columns.customer'), sortable: true },
                 { property: 'email', label: this.$t('optiwebProductEnquiry.admin.list.columns.email'), sortable: true },
                 { property: 'productName', label: this.$t('optiwebProductEnquiry.admin.list.columns.product') },
                 { property: 'quantity', label: this.$t('optiwebProductEnquiry.admin.list.columns.quantity') },
             ];
+        },
+
+        typeOptions() {
+            return ['product', TYPE_WITHDRAWAL].map((value) => ({
+                value,
+                label: this.$t(`optiwebProductEnquiry.admin.type.${value}`),
+            }));
         },
 
         selectionCount() {
@@ -109,6 +127,16 @@ Shopware.Component.register('optiweb-product-enquiry-list', {
             this.searchTerm = term;
             this.page = 1;
             this.loadEnquiries();
+        },
+
+        onTypeFilterChange(type) {
+            this.typeFilter = type;
+            this.page = 1;
+            this.loadEnquiries();
+        },
+
+        isWithdrawal(item) {
+            return item.type === TYPE_WITHDRAWAL;
         },
 
         onColumnSort(column) {

@@ -1,0 +1,55 @@
+{#
+ # The one piece of banner logic that has to run before the page is painted: whether the
+ # visitor closed a banner, and whether it is inside its dates. Inline (not in the JS bundle,
+ # which loads deferred) so the bar above the header can be hidden on the spot instead of
+ # flashing and collapsing. `popup-banner.plugin.js` uses the same object.
+ #
+ # Closed banners: cookie `ow-popup-banners` (or sessionStorage under the same key when the
+ # banner is closed "for this visit" only), a JSON map  { "<id>": [<version>, <until>] }.
+ # A banner saved again in the admin gets a new version, so it shows again.
+ #}
+{% block optiweb_popup_banner_state %}
+<script>
+window.OwPopupBanners = window.OwPopupBanners || (function () {
+    var KEY = 'ow-popup-banners';
+    function readCookie() {
+        var match = document.cookie.match(new RegExp('(?:^|; )' + KEY + '=([^;]*)'));
+        try { return match ? JSON.parse(decodeURIComponent(match[1])) || {} : {}; } catch (e) { return {}; }
+    }
+    function readSession() {
+        try { return JSON.parse(window.sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+    }
+    function now() { return Math.floor(Date.now() / 1000); }
+    function closed(map, id, version) {
+        var entry = map[id];
+        return !!entry && entry[0] === version && (entry[1] === 0 || entry[1] > now());
+    }
+    return {
+        isClosed: function (id, version) {
+            return closed(readCookie(), id, version) || closed(readSession(), id, version);
+        },
+        isInWindow: function (from, until) {
+            var t = Date.now();
+            return (!from || Date.parse(from) <= t) && (!until || Date.parse(until) > t);
+        },
+        close: function (id, version, days) {
+            if (days > 0) {
+                var map = readCookie(), t = now(), until = t + days * 86400, max = until;
+                Object.keys(map).forEach(function (key) {
+                    if (!map[key] || map[key][1] <= t) { delete map[key]; } else { max = Math.max(max, map[key][1]); }
+                });
+                map[id] = [version, until];
+                document.cookie = KEY + '=' + encodeURIComponent(JSON.stringify(map)) + '; max-age=' + (max - t) + '; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+                return;
+            }
+            var session = readSession();
+            session[id] = [version, 0];
+            try { window.sessionStorage.setItem(KEY, JSON.stringify(session)); } catch (e) {}
+        },
+        shouldShow: function (o) {
+            return this.isInWindow(o.validFrom, o.validUntil) && !this.isClosed(o.id, o.version);
+        }
+    };
+})();
+</script>
+{% endblock %}
