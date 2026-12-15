@@ -1,0 +1,11 @@
+shopware:
+    # Core, theme, plugins and apps are versioned in composer.lock and shipped by the
+    # deploy. An update from the admin would be overwritten by the next release.
+    auto_update:
+        enabled: false
+        hide_module: true
+
+    # Extension manager in the admin becomes read-only (settings stay editable).
+    # bin/console plugin:* keeps working, so the deploy script is not affected.
+    deployment:
+        runtime_extension_management: false
