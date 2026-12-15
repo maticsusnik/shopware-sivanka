@@ -1,0 +1,96 @@
+{
+    "optiweb-popup-banner": {
+        "general": {
+            "mainMenuItem": "Popup banners",
+            "description": "Notices in a popup or bar: promotions, absences, news"
+        },
+        "list": {
+            "title": "Popup banners",
+            "add": "Add banner",
+            "columnName": "Name",
+            "columnActive": "Active",
+            "columnPosition": "Position",
+            "columnPeriod": "Period",
+            "columnPriority": "Priority",
+            "always": "always",
+            "from": "from",
+            "until": "until",
+            "empty": "No banners yet.",
+            "emptyHint": "Add the first one with \"Add banner\"."
+        },
+        "detail": {
+            "titleNew": "New banner",
+            "save": "Save",
+            "cancel": "Cancel",
+            "saved": "Banner saved.",
+            "saveError": "The banner could not be saved.",
+            "cardGeneral": "General",
+            "cardContent": "Content",
+            "cardLayout": "Layout",
+            "cardWhere": "Where it shows",
+            "cardWhen": "When it shows",
+            "name": "Internal name",
+            "nameHelp": "Only visible in the Administration.",
+            "active": "Active",
+            "priority": "Priority",
+            "priorityHelp": "When two banners share a position, the one with the higher priority shows.",
+            "title": "Title",
+            "content": "Text",
+            "image": "Image",
+            "buttonLabel": "Button text",
+            "buttonUrl": "Button link",
+            "buttonUrlHelp": "E.g. /sale/ or https://… The button shows only when both text and link are filled in.",
+            "buttonNewTab": "Open the link in a new tab",
+            "position": "Position",
+            "size": "Size",
+            "sizeHelp": "On a phone the banner is always full width. Does not apply to bars.",
+            "colorScheme": "Colour scheme",
+            "delaySeconds": "Delay (seconds)",
+            "delayHelp": "How many seconds after the page opens the popup appears. Does not apply to bars.",
+            "displayOn": "Page types",
+            "displayOnHelp": "Empty means all listed pages. Banners never show in checkout, login or the account.",
+            "categories": "Only in categories",
+            "categoriesHelp": "Limits to these categories and everything below them (including their products). Empty means no limit.",
+            "salesChannels": "Sales channels",
+            "salesChannelsHelp": "Empty means all sales channels.",
+            "validFrom": "Show from",
+            "validUntil": "Show until",
+            "validHelp": "Empty means no limit.",
+            "dismissDays": "After closing, hide for (days)",
+            "dismissDaysHelp": "When a visitor closes the banner it stays hidden for them this many days. 0 means until the end of the visit. Saving the banner again shows it to everyone again."
+        },
+        "position": {
+            "above-header": "Bar above the header",
+            "bottom-bar": "Bar at the bottom",
+            "center": "Centre (popup)",
+            "top-left": "Top left",
+            "top-right": "Top right",
+            "bottom-left": "Bottom left",
+            "bottom-right": "Bottom right"
+        },
+        "size": {
+            "s": "Small (360 px)",
+            "m": "Medium (560 px)",
+            "l": "Large (800 px)"
+        },
+        "colorScheme": {
+            "light": "Light",
+            "dark": "Dark",
+            "brand": "Shop colour"
+        },
+        "displayOn": {
+            "home": "Home page",
+            "category": "Categories and content pages",
+            "product": "Product pages",
+            "search": "Search",
+            "cart": "Cart"
+        }
+    },
+    "sw-privileges": {
+        "permissions": {
+            "optiweb_popup_banner": {
+                "label": "Popup banners"
+            }
+        }
+    }
+}

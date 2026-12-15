@@ -1,0 +1,37 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{#
+ # Popup banners (OptiwebPopupBanners). `owPopupBanners` is set by `PopupBannerSubscriber`
+ # for the page kinds a banner can show on; on every other page it is not defined and nothing
+ # here renders.
+ #
+ #     above-header   in the page flow before the header, so it pushes the page down rather
+ #                    than covering it. Hidden before the first paint when the visitor closed
+ #                    it or it is outside its dates (see `component/popup-banner/state.html.twig`),
+ #                    so the page never jumps.
+ #     everything else  fixed on top of the page, rendered hidden and opened by
+ #                    `popup-banner.plugin.js` after the banner's delay.
+ #}
+{% block base_esi_header %}
+    {% set owPopupBannerList = owPopupBanners|default([]) %}
+    {% if owPopupBannerList is not empty %}
+        {% sw_include '@OptiwebPopupBanners/storefront/component/popup-banner/state.html.twig' %}
+        {% for banner in owPopupBannerList %}
+            {% if banner.position == 'above-header' %}
+                {% sw_include '@OptiwebPopupBanners/storefront/component/popup-banner/banner.html.twig' with { banner: banner } %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block base_pseudo_modal %}
+    {{ parent() }}
+
+    {% for banner in owPopupBanners|default([]) %}
+        {% if banner.position != 'above-header' %}
+            {% sw_include '@OptiwebPopupBanners/storefront/component/popup-banner/banner.html.twig' with { banner: banner } %}
+        {% endif %}
+    {% endfor %}
+{% endblock %}

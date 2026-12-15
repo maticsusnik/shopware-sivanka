@@ -4,6 +4,12 @@
         cursor: pointer;
     }
 
+    // A form field by default: full width with room for an error below
+    .optiweb-product-enquiry-list__type-filter {
+        width: 200px;
+        margin-bottom: 0;
+    }
+
     .optiweb-product-enquiry-list__done {
         display: inline-flex;
         justify-content: center;

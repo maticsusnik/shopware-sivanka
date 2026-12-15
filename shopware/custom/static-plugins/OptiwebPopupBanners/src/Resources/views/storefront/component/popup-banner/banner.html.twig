@@ -1,0 +1,86 @@
+{#
+ # One banner. `banner` is a PopupBannerEntity (translated fields already resolved).
+ #
+ # Classes: `ow-popup-banner--<position>`, `--<size>` (s, m, l; ignored by the two bars) and
+ # `--<colorScheme>` (light, dark, brand). Colours come from the theme's brand colours and can
+ # be overridden per shop with the `--ow-popup-banner-*` custom properties (see base.scss).
+ #}
+{% block optiweb_popup_banner %}
+    {% set isBar = banner.bar %}
+    {% set isCenter = banner.position == 'center' %}
+    {% set title = banner.translated.title|default('')|trim %}
+    {% set content = banner.translated.content|default('')|trim %}
+    {% set buttonLabel = banner.translated.buttonLabel|default('')|trim %}
+    {% set buttonUrl = banner.translated.buttonUrl|default('')|trim %}
+    {% set elementId = 'ow-popup-banner-' ~ banner.id %}
+    {% set options = {
+        id: banner.id,
+        version: banner.versionStamp,
+        validFrom: banner.validFrom ? banner.validFrom|date('c', 'UTC') : null,
+        validUntil: banner.validUntil ? banner.validUntil|date('c', 'UTC') : null,
+        delay: isBar ? 0 : banner.delaySeconds,
+        dismissDays: banner.dismissDays,
+        modal: isCenter
+    } %}
+
+    <div id="{{ elementId }}"
+         class="ow-popup-banner ow-popup-banner--{{ banner.position }} ow-popup-banner--{{ banner.size }} ow-popup-banner--{{ banner.colorScheme }}"
+         data-ow-popup-banner="true"
+         data-ow-popup-banner-options="{{ options|json_encode|e('html_attr') }}"
+         {% if isCenter %}role="dialog" aria-modal="true"{% else %}role="region"{% endif %}
+         {% if title %}aria-labelledby="{{ elementId }}-title"{% else %}aria-label="{{ banner.name }}"{% endif %}
+         {% if banner.position != 'above-header' %}hidden{% endif %}>
+
+        {% if isCenter %}
+            <div class="ow-popup-banner__backdrop" data-ow-popup-banner-close="true"></div>
+        {% endif %}
+
+        <div class="ow-popup-banner__panel{% if isBar %} ow-popup-banner__panel--bar{% endif %}">
+            <div class="ow-popup-banner__inner{% if isBar %} container{% endif %}">
+                {% block optiweb_popup_banner_media %}
+                    {% if banner.media and banner.media.url %}
+                        <img class="ow-popup-banner__image"
+                             src="{{ banner.media.url|sw_encode_url }}"
+                             alt="{{ banner.media.translated.alt|default(title) }}"
+                             {% if banner.media.metaData.width|default(false) %}width="{{ banner.media.metaData.width }}" height="{{ banner.media.metaData.height }}"{% endif %}
+                             loading="lazy">
+                    {% endif %}
+                {% endblock %}
+
+                <div class="ow-popup-banner__body">
+                    {% if title %}
+                        <p class="ow-popup-banner__title" id="{{ elementId }}-title">{{ title }}</p>
+                    {% endif %}
+
+                    {% if content %}
+                        <div class="ow-popup-banner__content">{{ content|sw_sanitize }}</div>
+                    {% endif %}
+
+                    {% if buttonLabel and buttonUrl %}
+                        <a class="btn ow-popup-banner__button"
+                           href="{{ buttonUrl }}"
+                           data-ow-popup-banner-close="true"
+                           {% if banner.buttonNewTab %}target="_blank" rel="noopener"{% endif %}>{{ buttonLabel }}</a>
+                    {% endif %}
+                </div>
+
+                <button type="button"
+                        class="ow-popup-banner__close"
+                        data-ow-popup-banner-close="true"
+                        aria-label="{{ 'optiwebPopupBanners.close'|trans|striptags }}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% if banner.position == 'above-header' %}
+        {# Decide before the first paint; see state.html.twig. #}
+        <script>
+            (function (el) {
+                var o = JSON.parse(el.getAttribute('data-ow-popup-banner-options'));
+                if (!window.OwPopupBanners.shouldShow(o)) { el.hidden = true; }
+            })(document.getElementById('{{ elementId }}'));
+        </script>
+    {% endif %}
+{% endblock %}

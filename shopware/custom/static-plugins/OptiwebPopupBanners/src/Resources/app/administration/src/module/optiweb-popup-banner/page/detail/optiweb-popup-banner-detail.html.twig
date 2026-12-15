@@ -1,0 +1,190 @@
+{% block optiweb_popup_banner_detail %}
+<sw-page class="optiweb-popup-banner-detail">
+    <template #smart-bar-header>
+        <h2>{{ banner && banner.name ? banner.name : $tc('optiweb-popup-banner.detail.titleNew') }}</h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <mt-button variant="secondary" @click="onCancel">
+            {{ $tc('optiweb-popup-banner.detail.cancel') }}
+        </mt-button>
+
+        <sw-button-process
+            variant="primary"
+            :is-loading="isLoading"
+            :process-success="isSaveSuccessful"
+            :disabled="!banner || !canEdit"
+            @update:process-success="onSaveFinish"
+            @click="onSave"
+        >
+            {{ $tc('optiweb-popup-banner.detail.save') }}
+        </sw-button-process>
+    </template>
+
+    <template #language-switch>
+        <sw-language-switch :disabled="isNew" @on-change="onChangeLanguage" />
+    </template>
+
+    <template #content>
+        <sw-card-view v-if="banner">
+            <sw-language-info :entity-description="banner.name" />
+
+            <mt-card :title="$tc('optiweb-popup-banner.detail.cardGeneral')" :is-loading="isLoading">
+                <sw-container columns="2fr 1fr" gap="0 30px">
+                    <mt-text-field
+                        v-model="banner.name"
+                        :label="$tc('optiweb-popup-banner.detail.name')"
+                        :help-text="$tc('optiweb-popup-banner.detail.nameHelp')"
+                        :disabled="!canEdit"
+                        required
+                    />
+                    <mt-number-field
+                        v-model="banner.priority"
+                        number-type="int"
+                        :label="$tc('optiweb-popup-banner.detail.priority')"
+                        :help-text="$tc('optiweb-popup-banner.detail.priorityHelp')"
+                        :disabled="!canEdit"
+                    />
+                </sw-container>
+                <mt-switch
+                    v-model="banner.active"
+                    :label="$tc('optiweb-popup-banner.detail.active')"
+                    :disabled="!canEdit"
+                />
+            </mt-card>
+
+            <mt-card :title="$tc('optiweb-popup-banner.detail.cardContent')" :is-loading="isLoading">
+                <mt-text-field
+                    v-model="banner.title"
+                    :label="$tc('optiweb-popup-banner.detail.title')"
+                    :placeholder="placeholder(banner, 'title')"
+                    :disabled="!canEdit"
+                />
+                <sw-text-editor
+                    :value="banner.content"
+                    :label="$tc('optiweb-popup-banner.detail.content')"
+                    :placeholder="placeholder(banner, 'content')"
+                    :disabled="!canEdit"
+                    @update:value="banner.content = $event"
+                />
+                <sw-media-field
+                    :value="banner.mediaId"
+                    :label="$tc('optiweb-popup-banner.detail.image')"
+                    file-accept="image/*"
+                    :disabled="!canEdit"
+                    @update:value="banner.mediaId = $event"
+                />
+                <sw-container columns="1fr 2fr" gap="0 30px">
+                    <mt-text-field
+                        v-model="banner.buttonLabel"
+                        :label="$tc('optiweb-popup-banner.detail.buttonLabel')"
+                        :placeholder="placeholder(banner, 'buttonLabel')"
+                        :disabled="!canEdit"
+                    />
+                    <mt-text-field
+                        v-model="banner.buttonUrl"
+                        :label="$tc('optiweb-popup-banner.detail.buttonUrl')"
+                        :help-text="$tc('optiweb-popup-banner.detail.buttonUrlHelp')"
+                        :placeholder="placeholder(banner, 'buttonUrl')"
+                        :disabled="!canEdit"
+                    />
+                </sw-container>
+                <mt-switch
+                    v-model="banner.buttonNewTab"
+                    :label="$tc('optiweb-popup-banner.detail.buttonNewTab')"
+                    :disabled="!canEdit"
+                />
+            </mt-card>
+
+            <mt-card :title="$tc('optiweb-popup-banner.detail.cardLayout')" :is-loading="isLoading">
+                <sw-container columns="1fr 1fr 1fr" gap="0 30px">
+                    <sw-single-select
+                        :value="banner.position"
+                        :options="positionOptions"
+                        :label="$tc('optiweb-popup-banner.detail.position')"
+                        :disabled="!canEdit"
+                        @update:value="banner.position = $event"
+                    />
+                    <sw-single-select
+                        :value="banner.size"
+                        :options="sizeOptions"
+                        :label="$tc('optiweb-popup-banner.detail.size')"
+                        :help-text="$tc('optiweb-popup-banner.detail.sizeHelp')"
+                        :disabled="!canEdit || isBar"
+                        @update:value="banner.size = $event"
+                    />
+                    <sw-single-select
+                        :value="banner.colorScheme"
+                        :options="colorSchemeOptions"
+                        :label="$tc('optiweb-popup-banner.detail.colorScheme')"
+                        :disabled="!canEdit"
+                        @update:value="banner.colorScheme = $event"
+                    />
+                </sw-container>
+                <mt-number-field
+                    v-model="banner.delaySeconds"
+                    number-type="int"
+                    :min="0"
+                    :label="$tc('optiweb-popup-banner.detail.delaySeconds')"
+                    :help-text="$tc('optiweb-popup-banner.detail.delayHelp')"
+                    :disabled="!canEdit || isBar"
+                />
+            </mt-card>
+
+            <mt-card :title="$tc('optiweb-popup-banner.detail.cardWhere')" :is-loading="isLoading">
+                <sw-multi-select
+                    :value="banner.displayOn"
+                    :options="pageKindOptions"
+                    :label="$tc('optiweb-popup-banner.detail.displayOn')"
+                    :help-text="$tc('optiweb-popup-banner.detail.displayOnHelp')"
+                    :disabled="!canEdit"
+                    @update:value="banner.displayOn = $event"
+                />
+                <sw-entity-multi-id-select
+                    :ids="banner.categoryIds"
+                    :repository="categoryRepository"
+                    :label="$tc('optiweb-popup-banner.detail.categories')"
+                    :help-text="$tc('optiweb-popup-banner.detail.categoriesHelp')"
+                    :disabled="!canEdit"
+                    @update:ids="banner.categoryIds = $event"
+                />
+                <sw-entity-multi-id-select
+                    :ids="banner.salesChannelIds"
+                    :repository="salesChannelRepository"
+                    :label="$tc('optiweb-popup-banner.detail.salesChannels')"
+                    :help-text="$tc('optiweb-popup-banner.detail.salesChannelsHelp')"
+                    :disabled="!canEdit"
+                    @update:ids="banner.salesChannelIds = $event"
+                />
+            </mt-card>
+
+            <mt-card :title="$tc('optiweb-popup-banner.detail.cardWhen')" :is-loading="isLoading">
+                <sw-container columns="1fr 1fr 1fr" gap="0 30px">
+                    <mt-datepicker
+                        v-model="banner.validFrom"
+                        date-type="datetime"
+                        :label="$tc('optiweb-popup-banner.detail.validFrom')"
+                        :help-text="$tc('optiweb-popup-banner.detail.validHelp')"
+                        :disabled="!canEdit"
+                    />
+                    <mt-datepicker
+                        v-model="banner.validUntil"
+                        date-type="datetime"
+                        :label="$tc('optiweb-popup-banner.detail.validUntil')"
+                        :help-text="$tc('optiweb-popup-banner.detail.validHelp')"
+                        :disabled="!canEdit"
+                    />
+                    <mt-number-field
+                        v-model="banner.dismissDays"
+                        number-type="int"
+                        :min="0"
+                        :label="$tc('optiweb-popup-banner.detail.dismissDays')"
+                        :help-text="$tc('optiweb-popup-banner.detail.dismissDaysHelp')"
+                        :disabled="!canEdit"
+                    />
+                </sw-container>
+            </mt-card>
+        </sw-card-view>
+    </template>
+</sw-page>
+{% endblock %}

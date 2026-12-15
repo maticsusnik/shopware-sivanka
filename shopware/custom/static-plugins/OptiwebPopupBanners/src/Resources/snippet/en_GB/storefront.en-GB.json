@@ -1,0 +1,7 @@
+{
+    "optiwebPopupBanners": {
+        "close": "Close",
+        "cookieName": "Closed notice banners",
+        "cookieDescription": "Remembers which notices you closed so they are not shown again for a while."
+    }
+}

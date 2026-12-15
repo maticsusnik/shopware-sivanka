@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-form/form-types/online-revocation-request-form.html.twig' %}
+
+{# Link the real privacy page; core opens the bare layout (see utilities/sivanka-legal-link.html.twig). #}
+{% block cms_form_revocation_privacy_notice %}
+    {% import '@OptiwebTheme/storefront/utilities/sivanka-legal-link.html.twig' as legal %}
+
+    {{ 'revocationRequest.privacyNoticeTextModal'|trans({
+        '%privacyModalTagOpen%': legal.open('core.basicInformation.privacyPage'),
+        '%privacyModalTagClose%': legal.close('core.basicInformation.privacyPage'),
+    })|raw }}
+{% endblock %}

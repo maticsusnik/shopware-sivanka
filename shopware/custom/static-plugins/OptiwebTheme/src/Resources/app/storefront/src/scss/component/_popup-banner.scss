@@ -1,0 +1,145 @@
+// =============================================================================
+//  Popup banners (OptiwebPopupBanners)
+//  -----------------------------------------------------------------------
+//  The plugin draws its banners from `--ow-popup-banner-*` custom properties; this
+//  maps them onto the Sivanka tokens. Doubled class: the plugin's own stylesheet
+//  may load after the theme's.
+//
+//    light   white card, bordo button        (bars: cream)
+//    dark    deep bordo, inverted button
+//    brand   bordo, inverted button          (same surface as the notice bar)
+// =============================================================================
+
+.ow-popup-banner.ow-popup-banner {
+    --ow-popup-banner-bg: #{$sv-white};
+    --ow-popup-banner-color: #{$sv-ink};
+    --ow-popup-banner-title: #{$sv-bordo-head};
+    --ow-popup-banner-muted: #{$sv-ink-muted};
+    --ow-popup-banner-accent: #{$sv-bordo};
+    --ow-popup-banner-accent-color: #{$sv-white};
+    --ow-popup-banner-accent-hover: #{$sv-bordo-hover};
+    --ow-popup-banner-border: #{$sv-border};
+    --ow-popup-banner-radius: #{$sv-r-panel};
+    --ow-popup-banner-shadow: #{$sv-shadow-deep};
+    --ow-popup-banner-backdrop: rgba(46, 26, 32, .55); // $sv-ink
+
+    font-family: $sv-sans;
+
+    &--dark,
+    &--brand {
+        --ow-popup-banner-color: #{$sv-white};
+        --ow-popup-banner-title: #{$sv-white};
+        --ow-popup-banner-muted: #{$sv-white};
+        --ow-popup-banner-accent: #{$sv-white};
+        --ow-popup-banner-accent-color: #{$sv-bordo};
+        --ow-popup-banner-accent-hover: #{$sv-bordo-tint};
+        --ow-popup-banner-border: transparent;
+    }
+
+    &--dark  { --ow-popup-banner-bg: #{$sv-bordo-head}; }
+    &--brand { --ow-popup-banner-bg: #{$sv-bordo}; }
+
+    &--above-header.ow-popup-banner--light,
+    &--bottom-bar.ow-popup-banner--light {
+        --ow-popup-banner-bg: #{$sv-cream};
+    }
+
+    .ow-popup-banner__title {
+        font-family: $sv-serif;
+        font-size: 24px;
+        font-weight: $sv-heading-weight;
+        line-height: 1.25;
+        color: var(--ow-popup-banner-title);
+    }
+
+    // Keep the title clear of the close button. The bars reserve that room themselves.
+    &:not(.ow-popup-banner--above-header):not(.ow-popup-banner--bottom-bar) .ow-popup-banner__title {
+        padding-right: 40px;
+    }
+
+    .ow-popup-banner__content {
+        font-size: 15px;
+        line-height: 1.6;
+
+        a { text-underline-offset: 2px; }
+    }
+
+    .ow-popup-banner__image { border-radius: $sv-r-chrome; }
+
+    // The theme's section CTA (component/_buttons.scss), in the scheme's colours.
+    .ow-popup-banner__button.btn {
+        @include sv-btn-base;
+        margin-top: 8px;
+        background: var(--ow-popup-banner-accent);
+        border-color: var(--ow-popup-banner-accent);
+        color: var(--ow-popup-banner-accent-color);
+
+        &:hover,
+        &:focus {
+            background: var(--ow-popup-banner-accent-hover);
+            border-color: var(--ow-popup-banner-accent-hover);
+            color: var(--ow-popup-banner-accent-color);
+        }
+    }
+
+    .ow-popup-banner__close {
+        width: 36px;
+        height: 36px;
+        color: var(--ow-popup-banner-muted);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--ow-popup-banner-title);
+            background-color: $sv-bordo-tint;
+        }
+
+        // The centred popup focuses this button as it opens: the soft ring, not an outline.
+        &:focus-visible {
+            outline: 0;
+            box-shadow: $sv-focus-ring;
+        }
+    }
+
+    &--dark .ow-popup-banner__close,
+    &--brand .ow-popup-banner__close {
+        &:hover,
+        &:focus-visible { background-color: rgba(255, 255, 255, .16); }
+    }
+
+    // Bars share the notice bar's type and the small button.
+    &--above-header,
+    &--bottom-bar {
+        .ow-popup-banner__title {
+            font-family: $sv-sans;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .ow-popup-banner__content {
+            font-size: 13.5px;
+            line-height: 20px;
+        }
+
+        .ow-popup-banner__button.btn {
+            margin-top: 0;
+            padding: 5px 14px;
+            font-size: 13px;
+            line-height: 20px;
+            border-radius: $sv-r-btn-sm;
+        }
+    }
+
+    // Below $sv-bp-portrait the header icons are a bar docked to the bottom edge
+    // (layout/_header.scss); anything else down there sits on top of it.
+    &--bottom-bar {
+        bottom: var(--sv-action-bar, 0px);
+        box-shadow: $sv-shadow-soft-up;
+    }
+
+    &--bottom-left,
+    &--bottom-right {
+        bottom: calc(var(--sv-action-bar, 0px) + var(--ow-popup-banner-gap));
+
+        @include media-breakpoint-down(sm) { bottom: var(--sv-action-bar, 0px); }
+    }
+}

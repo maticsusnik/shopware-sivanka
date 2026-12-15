@@ -3,7 +3,7 @@
     {% block optiweb_product_enquiry_detail_header %}
     <template #smart-bar-header>
         <h2>
-            {{ $t('optiwebProductEnquiry.admin.detail.title') }}
+            {{ isWithdrawal ? $t('optiwebProductEnquiry.admin.type.withdrawal') : $t('optiwebProductEnquiry.admin.detail.title') }}
             <sw-label v-if="isStoredDone" variant="success" appearance="pill" size="small">
                 {{ $t('optiwebProductEnquiry.admin.detail.status.done') }}
             </sw-label>
@@ -64,6 +64,15 @@
             </mt-card>
 
             <mt-card
+                v-if="isWithdrawal"
+                position-identifier="optiweb-product-enquiry-detail-order"
+                :title="$t('optiwebProductEnquiry.admin.detail.orderSection')"
+            >
+                <mt-text-field :model-value="enquiry.orderNumber || '—'" :label="$t('optiwebProductEnquiry.admin.detail.orderNumber')" disabled />
+            </mt-card>
+
+            <mt-card
+                v-else
                 position-identifier="optiweb-product-enquiry-detail-products"
                 :title="$t('optiwebProductEnquiry.admin.detail.productSection')"
             >

@@ -1,0 +1,72 @@
+{% block optiweb_popup_banner_list %}
+<sw-page class="optiweb-popup-banner-list">
+    <template #search-bar>
+        <sw-search-bar
+            initial-search-type="optiweb_popup_banner"
+            :initial-search="term"
+            @search="onSearch"
+        />
+    </template>
+
+    <template #smart-bar-header>
+        <h2>
+            {{ $tc('optiweb-popup-banner.list.title') }}
+            <sw-label v-if="total" class="sw-page__smart-bar-amount">{{ total }}</sw-label>
+        </h2>
+    </template>
+
+    <template #smart-bar-actions>
+        <mt-button
+            variant="primary"
+            :disabled="!acl.can('optiweb_popup_banner.creator')"
+            @click="$router.push({ name: 'optiweb.popup.banner.create' })"
+        >
+            {{ $tc('optiweb-popup-banner.list.add') }}
+        </mt-button>
+    </template>
+
+    <template #language-switch>
+        <sw-language-switch @on-change="onChangeLanguage" />
+    </template>
+
+    <template #content>
+        <sw-entity-listing
+            v-if="items && total > 0"
+            :items="items"
+            :repository="repository"
+            :columns="columns"
+            :show-selection="acl.can('optiweb_popup_banner.deleter')"
+            :allow-edit="acl.can('optiweb_popup_banner.editor')"
+            :allow-view="acl.can('optiweb_popup_banner.viewer')"
+            :allow-delete="acl.can('optiweb_popup_banner.deleter')"
+            :is-loading="isLoading"
+            detail-route="optiweb.popup.banner.detail"
+            @column-sort="onSortColumn"
+            @page-change="onPageChange"
+        >
+            <template #column-active="{ item }">
+                <mt-icon
+                    :name="item.active ? 'regular-checkmark-xs' : 'regular-times-s'"
+                    :color="item.active ? '#37d046' : '#de294c'"
+                    size="12px"
+                />
+            </template>
+
+            <template #column-position="{ item }">
+                {{ $tc(`optiweb-popup-banner.position.${item.position}`) }}
+            </template>
+
+            <template #column-validFrom="{ item }">
+                {{ period(item) }}
+            </template>
+        </sw-entity-listing>
+
+        <sw-empty-state
+            v-else-if="!isLoading"
+            :title="$tc('optiweb-popup-banner.list.empty')"
+            :subline="$tc('optiweb-popup-banner.list.emptyHint')"
+            icon="regular-content"
+        />
+    </template>
+</sw-page>
+{% endblock %}

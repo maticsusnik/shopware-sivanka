@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/optiwebpopupbanners/administration/",
+  "entryPoints": {
+    "optiweb-popup-banners": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/optiwebpopupbanners/administration/assets/optiweb-popup-banners-DR0bxESD.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

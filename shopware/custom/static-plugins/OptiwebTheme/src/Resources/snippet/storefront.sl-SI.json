@@ -141,7 +141,17 @@
             "change": "Uredi"
         }
     },
+    "revocationRequest": {
+        "headline": "Obrazec za odstop od pogodbe",
+        "firstNameLabel": "Ime",
+        "lastNameLabel": "Priimek",
+        "eMailLabel": "E-naslov",
+        "contractNumberLabel": "Številka naročila",
+        "commentLabel": "Opomba (katere izdelke vračate)",
+        "formSubmit": "Potrdi odstop od pogodbe",
+        "success": "Prejeli smo vaš odstop od pogodbe. Potrdilo smo vam poslali na e-naslov."
+    },
     "footer": {
-        "serviceRevocationRequestTextPage": "<a class=\"btn btn-primary\" href=\"%url%\" title=\"Odstop od pogodbe\">Odstop od pogodbe</a>"
+        "serviceRevocationRequestTextPage": "<a class=\"footer-link\" href=\"%url%\" title=\"Odstop od pogodbe\">Odstop od pogodbe</a>"
     }
 }

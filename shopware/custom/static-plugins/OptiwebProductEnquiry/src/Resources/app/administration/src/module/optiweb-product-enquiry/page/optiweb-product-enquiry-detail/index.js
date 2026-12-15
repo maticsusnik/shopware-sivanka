@@ -33,6 +33,10 @@ Shopware.Component.register('optiweb-product-enquiry-detail', {
             return this.repositoryFactory.create('product_enquiry');
         },
 
+        isWithdrawal() {
+            return this.enquiry?.type === 'withdrawal';
+        },
+
         // Bound to the checkbox; only Save writes it
         isDone: {
             get() {

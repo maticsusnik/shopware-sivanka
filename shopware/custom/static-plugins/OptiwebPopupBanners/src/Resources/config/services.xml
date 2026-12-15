@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="OptiwebPopupBanners\Content\PopupBanner\PopupBannerDefinition">
+            <tag name="shopware.entity.definition" entity="optiweb_popup_banner"/>
+        </service>
+
+        <service id="OptiwebPopupBanners\Content\PopupBanner\Aggregate\PopupBannerTranslation\PopupBannerTranslationDefinition">
+            <tag name="shopware.entity.definition" entity="optiweb_popup_banner_translation"/>
+        </service>
+
+        <service id="OptiwebPopupBanners\Content\PopupBanner\PopupBannerMatcher"/>
+
+        <service id="OptiwebPopupBanners\Subscriber\PopupBannerSubscriber">
+            <argument type="service" id="optiweb_popup_banner.repository"/>
+            <argument type="service" id="OptiwebPopupBanners\Content\PopupBanner\PopupBannerMatcher"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheTagCollector"/>
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+    </services>
+</container>

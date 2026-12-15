@@ -11,6 +11,7 @@
                 "unreadBadge": "{count} new",
                 "columns": {
                     "date": "Date",
+                    "type": "Type",
                     "customer": "Customer",
                     "email": "Email",
                     "product": "Product",
@@ -18,9 +19,17 @@
                     "status": "Status",
                     "done": "Done"
                 },
+                "allTypes": "All types",
+                "order": "Order {number}",
                 "moreProducts": "{count} more product | {count} more products"
             },
+            "type": {
+                "product": "Product enquiry",
+                "withdrawal": "Contract withdrawal"
+            },
             "detail": {
+                "orderSection": "Order",
+                "orderNumber": "Order number (as entered by the customer)",
                 "title": "Enquiry Detail",
                 "markAsRead": "Mark as Read",
                 "customerSection": "Customer Information",

@@ -1,0 +1,96 @@
+{
+    "optiweb-popup-banner": {
+        "general": {
+            "mainMenuItem": "Popup bannerji",
+            "description": "Obvestila v popupu ali traku: akcije, odsotnost, novosti"
+        },
+        "list": {
+            "title": "Popup bannerji",
+            "add": "Dodaj banner",
+            "columnName": "Ime",
+            "columnActive": "Aktiven",
+            "columnPosition": "Pozicija",
+            "columnPeriod": "Obdobje",
+            "columnPriority": "Prioriteta",
+            "always": "vedno",
+            "from": "od",
+            "until": "do",
+            "empty": "Ni še nobenega bannerja.",
+            "emptyHint": "Dodajte prvega z gumbom »Dodaj banner«."
+        },
+        "detail": {
+            "titleNew": "Nov banner",
+            "save": "Shrani",
+            "cancel": "Prekliči",
+            "saved": "Banner je shranjen.",
+            "saveError": "Bannerja ni bilo mogoče shraniti.",
+            "cardGeneral": "Osnovno",
+            "cardContent": "Vsebina",
+            "cardLayout": "Postavitev",
+            "cardWhere": "Kje se prikaže",
+            "cardWhen": "Kdaj se prikaže",
+            "name": "Interno ime",
+            "nameHelp": "Vidno samo v administraciji.",
+            "active": "Aktiven",
+            "priority": "Prioriteta",
+            "priorityHelp": "Če se na isti poziciji prikazujeta dva bannerja, se pokaže tisti z višjo prioriteto.",
+            "title": "Naslov",
+            "content": "Besedilo",
+            "image": "Slika",
+            "buttonLabel": "Besedilo gumba",
+            "buttonUrl": "Povezava gumba",
+            "buttonUrlHelp": "Npr. /akcija/ ali https://… Gumb se pokaže samo, če sta izpolnjena besedilo in povezava.",
+            "buttonNewTab": "Odpri povezavo v novem zavihku",
+            "position": "Pozicija",
+            "size": "Velikost",
+            "sizeHelp": "Na telefonu je banner vedno čez celo širino. Pri trakovih velikost ne velja.",
+            "colorScheme": "Barvna shema",
+            "delaySeconds": "Zamik prikaza (sekunde)",
+            "delayHelp": "Koliko sekund po odprtju strani se popup pokaže. Pri trakovih ne velja.",
+            "displayOn": "Vrste strani",
+            "displayOnHelp": "Prazno pomeni vse naštete strani. Na blagajni, prijavi in v profilu se bannerji nikoli ne prikažejo.",
+            "categories": "Samo v kategorijah",
+            "categoriesHelp": "Omeji na kategorije in vse pod njimi (tudi izdelke v njih). Prazno pomeni brez omejitve.",
+            "salesChannels": "Prodajni kanali",
+            "salesChannelsHelp": "Prazno pomeni vsi prodajni kanali.",
+            "validFrom": "Prikaži od",
+            "validUntil": "Prikaži do",
+            "validHelp": "Prazno pomeni brez omejitve.",
+            "dismissDays": "Po zaprtju ne prikaži (dni)",
+            "dismissDaysHelp": "Ko obiskovalec banner zapre, se mu ta toliko dni ne prikaže več. 0 pomeni samo do konca obiska. Ko banner znova shranite, se znova prikaže vsem."
+        },
+        "position": {
+            "above-header": "Trak nad glavo strani",
+            "bottom-bar": "Trak na dnu strani",
+            "center": "Na sredini (popup)",
+            "top-left": "Zgoraj levo",
+            "top-right": "Zgoraj desno",
+            "bottom-left": "Spodaj levo",
+            "bottom-right": "Spodaj desno"
+        },
+        "size": {
+            "s": "Majhen (360 px)",
+            "m": "Srednji (560 px)",
+            "l": "Velik (800 px)"
+        },
+        "colorScheme": {
+            "light": "Svetla",
+            "dark": "Temna",
+            "brand": "Barva trgovine"
+        },
+        "displayOn": {
+            "home": "Domača stran",
+            "category": "Kategorije in vsebinske strani",
+            "product": "Strani izdelkov",
+            "search": "Iskanje",
+            "cart": "Košarica"
+        }
+    },
+    "sw-privileges": {
+        "permissions": {
+            "optiweb_popup_banner": {
+                "label": "Popup bannerji"
+            }
+        }
+    }
+}

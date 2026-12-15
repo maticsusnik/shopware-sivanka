@@ -29,8 +29,8 @@ feature/bug branch → develop → dev server (deploy-dev.yml, Docker)
 4. The smoke test checks that `PROD_URL` answers HTTP 200.
 
 Plugin migrations only run when the plugin's `composer.json` version goes up, because
-`plugin:update:all` decides by version. New plugins are not installed automatically.
-Install them once, by hand.
+`plugin:update:all` decides by version. A new plugin is only installed when it is listed in
+the `for plugin in …` loop of `remote-deploy.sh` — add it there.
 
 Migrations run while the old release is still live. Keep them backward compatible.
 
