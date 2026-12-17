@@ -15,7 +15,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-from catalog import Catalog, decision_key, load_state, squash, stable_id, strip_html, write_csv  # noqa: E402
+from catalog import Catalog, decision_key, load_state, lost_family, squash, stable_id, strip_html, write_csv  # noqa: E402
 from values import FMT, ENUM, canonical, clean_value  # noqa: E402
 from numbercodes import _colour_of, value_from_number  # noqa: E402
 
@@ -23,6 +23,7 @@ run = sys.argv[1]
 c = Catalog(run)
 clusters = {x['cluster']: x for x in json.load(open(os.path.join(run, 'variants', 'clusters.json'), encoding='utf-8'))}
 decisions = load_state('decisions.json', {})
+lost = lost_family(c.products, load_state('content-hashes.json', {}), decisions)
 used_numbers = set(p['number'] for p in c.products)
 
 
@@ -189,12 +190,18 @@ for f in sorted(os.listdir(os.path.join(run, 'variants', 'out'))):
                     taken[i] = number
                 continue
             nums = sorted(c.by_id[i]['number'] for i in ids if i in c.by_id)
-            key = decision_key('variant', number, 'family', ','.join(nums))
+            # members deleted from a family and re-created since: an approval from before the deletion does not count
+            key = decision_key('variant', number, 'family-back' if any(i in lost for i in ids) else 'family', ','.join(nums))
             d = decisions.get(key, {}).get('decision', '')
             prices = [c.by_id[i]['price_gross'][0] for i in ids if i in c.by_id and c.by_id[i]['price_gross']]
             warn = []
             if prices and min(prices) > 0 and max(prices) / min(prices) > 4:
                 warn.append(f'check: price spread {min(prices)}-{max(prices)} €')
+            if keep in c.by_id and name != (c.by_id[keep]['name'] or ''):
+                warn.append(f'renames the parent "{c.by_id[keep]["name"]}"')
+            back = [f'{c.by_id[i]["number"]} (from {lost[i]})' for i in ids if i in lost]
+            if back:
+                warn.append('deleted from a family before and re-created by Minimax: ' + ', '.join(back))
             merged = [pid for pid in touched if pid != keep]
             if merged:
                 warn.append('merges ' + ', '.join(c.by_id[pid]['number'] for pid in merged) + ' into it (emptied parents get deleted)')
@@ -207,9 +214,11 @@ for f in sorted(os.listdir(os.path.join(run, 'variants', 'out'))):
             if take:
                 main = c.by_id[fam['main']]
                 price_src = main if main['price_gross'] else c.by_id.get(main['parent'] or '', main)
+                if keep and c.by_id[keep]['price_gross']:      # an existing parent keeps its price (variants may inherit it)
+                    price_src = c.by_id[keep]
                 accepted.append(dict(
                     parent_id=parent_id, parent_number=number, parent_name=name, existing=bool(keep),
-                    merged_parents=merged, groups=groups, main_id=main['id'], tax_id=main['tax_id'] or price_src.get('tax_id'),
+                    merged_parents=merged, groups=groups, main_id=main['id'], tax_id=(price_src if keep else main)['tax_id'] or main['tax_id'] or price_src.get('tax_id'),
                     active=any(c.by_id[i]['active'] for i in ids),
                     price_gross=price_src['price_gross'][0] if price_src['price_gross'] else 0,
                     price_net=price_src['price_net'][0] if price_src['price_net'] else 0,

@@ -144,6 +144,21 @@ Follow `runs/2026-11-04-1350/import/README.md`. In short:
 
 If prod has changed since the dump (new products, edits), take a fresh dump and rerun instead of importing old files.
 
+## New products since 2026-11-05 (prepared 2026-12-17)
+
+Matic's scope: **only** variants, their properties/groups, and SEO where it is missing. No categories, no text fixes,
+no SEO rewrites. Steps: README, "New products only". On the 2026-11-30 dump that is 64 products: 25 new, 15 never read
+before, 24 deleted from six families on 8-10 Nov and re-created empty by the Minimax sync (Anorak, Prt za vezenje,
+Pritiskač ×2, Dno za torbico, Karabin).
+
+Run `runs/2026-12-17-2214` (dump of 17 Dec, 89 products): approved by Matic, **imported locally on 17 Dec: 0 errors,
+`verify` OK, storefront pages checked. Not on prod yet.**
+9 families with 26 new products (A) and 23 of the 24 re-created ones back in their families (B); 49 newly attached,
+86 products get properties, 85 SEO. Proposals come from the run's `gen.py`. Left for a person: 55042/20105 duplicate,
+55302/20401, 116109/117535, KID SILK B.17 (renumbered from B.27, option/SEO still 27), 300988 length 80 or 85 cm,
+703919 without a size, SEO of 107557/308000/BLAGO REBECCA. Next:
+prod through the Admin with Matic logged in, then `./enrich.sh finish`.
+
 ## Rerunning later (new dump)
 
 ```bash

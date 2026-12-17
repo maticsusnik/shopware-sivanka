@@ -5,7 +5,7 @@ import unicodedata
 from catalog import norm, squash
 
 BARVA = ['Bela', 'Bronz', 'Črna', 'Modra', 'Nikelj', 'Prozorna', 'Rdeča', 'Rumena', 'Srebrna', 'Staro zlato',
-         'Vijolična', 'Zelena', 'Zlata', 'Rjava', 'Bež', 'Krem', 'Siva', 'Roza', 'Oranžna']
+         'Vijolična', 'Zelena', 'Zlata', 'Rjava', 'Bež', 'Krem', 'Smetana', 'Siva', 'Roza', 'Oranžna']
 MATERIAL_STEMS = {
     'Volna': ['voln', 'wool', 'wolle'], 'Merino volna': ['merino'], 'Akril': ['akril', 'acryl'], 'Bombaž': ['bomba', 'cotton'],
     'Poliester': ['poliest', 'polyest', 'pes'], 'Poliamid': ['poliamid', 'polyamid', 'najlon', 'nylon'],

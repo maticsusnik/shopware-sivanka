@@ -1,4 +1,5 @@
 import './component';
+import './product-picker';
 import './config';
 import './preview';
 
@@ -33,6 +34,15 @@ Shopware.Service('cmsService').registerCmsElement({
             value: '',
             entity: { name: 'category' }
         },
+        // every mode except manual
+        productLimit: {
+            source: 'static',
+            value: 10
+        },
+        onlyInStock: {
+            source: 'static',
+            value: false
+        },
         image: {
             source: 'static',
             value: null,
@@ -41,7 +51,3 @@ Shopware.Service('cmsService').registerCmsElement({
         }
     }
 });
-
-
-
-

@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart-summary.html.twig' %}
+
+{# Subtotal of the goods: the cash on delivery fee is added at checkout, where it has its
+   own row (summary-shipping.html.twig) #}
+{% block component_offcanvas_summary_total_value %}
+    {% set codFee = page.cart.lineItems|filter(item => item.type == 'sivanka_cod_fee')|reduce((sum, item) => sum + item.price.totalPrice, 0) %}
+    <dd class="summary-value summary-total">
+        <strong>{{ (page.cart.price.positionPrice - codFee)|currency }}</strong>
+    </dd>
+{% endblock %}

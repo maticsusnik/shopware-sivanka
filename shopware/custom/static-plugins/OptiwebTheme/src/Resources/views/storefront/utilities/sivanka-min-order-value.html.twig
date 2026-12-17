@@ -9,5 +9,7 @@
  #}
 {% macro belowMinimum(cart, context) %}
     {%- set minimum = (config('OptiwebTheme.config.minOrderValue') ?: 0) * context.currency.factor -%}
-    {{- (minimum > 0 and cart.lineItems.count > 0 and cart.price.positionPrice|round(2) < minimum|round(2)) ? '1' : '' -}}
+    {# the cash on delivery fee is a position too, but not goods #}
+    {%- set codFee = cart.lineItems|filter(item => item.type == 'sivanka_cod_fee')|reduce((sum, item) => sum + item.price.totalPrice, 0) -%}
+    {{- (minimum > 0 and cart.lineItems.count > 0 and (cart.price.positionPrice - codFee)|round(2) < minimum|round(2)) ? '1' : '' -}}
 {% endmacro %}

@@ -68,6 +68,12 @@ class OrderExportSync extends AbstractSyncBase
     /** The Minimax shipping item (no Code there, so it is found by name). */
     private const DEFAULT_SHIPPING_ITEM = 'POŠTNINA';
 
+    /** The Minimax item for the cash on delivery fee (no Code either, found by name). */
+    private const DEFAULT_COD_FEE_ITEM = 'PLAČILO PO POVZETJU';
+
+    /** Line item type of the fee: OptiwebTheme's CashOnDeliveryFeeProcessor::LINE_ITEM_TYPE. */
+    private const COD_FEE_LINE_ITEM_TYPE = 'sivanka_cod_fee';
+
     /** Minimax customer for buyers without a VAT ID (B2C). */
     private const DEFAULT_END_CUSTOMER = 'končni kupec';
 
@@ -98,6 +104,9 @@ class OrderExportSync extends AbstractSyncBase
 
     /** Code or exact name of the Minimax item every shipping row references. */
     private string $shippingItem = self::DEFAULT_SHIPPING_ITEM;
+
+    /** Code or exact name of the Minimax item the cash on delivery fee references. */
+    private string $codFeeItem = self::DEFAULT_COD_FEE_ITEM;
 
     /** Code or exact name of the Minimax warehouse every item row is taken from. */
     private string $warehouse = self::DEFAULT_WAREHOUSE;
@@ -161,6 +170,7 @@ class OrderExportSync extends AbstractSyncBase
             ?: self::DEFAULT_END_CUSTOMER;
         $this->warehouse = trim((string) ($this->systemConfigService->get('OptiwebSync.config.warehouseCode') ?? ''))
             ?: self::DEFAULT_WAREHOUSE;
+        $this->codFeeItem = $this->configString('codFeeItemCode', self::DEFAULT_COD_FEE_ITEM);
         $this->numbering = $this->configString('documentNumbering', self::DEFAULT_NUMBERING);
         $this->grossPrices = $this->minimaxClient->pricesIncludeVat();
     }
@@ -503,8 +513,15 @@ class OrderExportSync extends AbstractSyncBase
             $sku     = trim((string) ($payload['productNumber'] ?? ''));
             $name    = (string) ($lineItem->getLabel() ?? '');
 
+            // The cash on delivery fee books on its own Minimax item, like shipping does.
+            $itemReference = $lineItem->getType() === self::COD_FEE_LINE_ITEM_TYPE ? $this->codFeeItem : '';
+
             $split = $this->splitByTaxRate($price, $taxStatus, $name);
             if ($split !== null) {
+                foreach ($split as &$splitRow) {
+                    $splitRow['itemReference'] = $itemReference;
+                }
+                unset($splitRow);
                 array_push($rows, ...$split);
                 continue;
             }
@@ -512,11 +529,12 @@ class OrderExportSync extends AbstractSyncBase
             $quantity = (float) $lineItem->getQuantity();
 
             $rows[] = [
-                'sku'        => $sku,
-                'name'       => $name,
-                'quantity'   => $quantity !== 0.0 ? $quantity : 1.0,
-                'unitPrice'  => $this->rowUnitPrice($price->getUnitPrice(), $this->taxRate($price), $taxStatus),
-                'vatPercent' => $this->rowVatPercent($this->taxRate($price), $taxStatus),
+                'sku'           => $sku,
+                'itemReference' => $itemReference,
+                'name'          => $name,
+                'quantity'      => $quantity !== 0.0 ? $quantity : 1.0,
+                'unitPrice'     => $this->rowUnitPrice($price->getUnitPrice(), $this->taxRate($price), $taxStatus),
+                'vatPercent'    => $this->rowVatPercent($this->taxRate($price), $taxStatus),
             ];
         }
 

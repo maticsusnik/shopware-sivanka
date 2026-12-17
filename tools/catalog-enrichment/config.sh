@@ -11,7 +11,9 @@ else
     COMPOSE=(docker compose --project-directory "$PROJECT_DIR")
 fi
 DB_SERVICE=database
-DB_NAME=shopware
+APP_DB=shopware                 # what the local shop runs on
+DUMP_DB=shopware_enrich         # a dump loaded next to it (`enrich.sh load`); the local shop never uses it
+DB_NAME="${CE_DB:-$APP_DB}"      # CE_DB=shopware_enrich makes extract/snapshot read the dump instead
 # services that write to the DB and must be stopped during a restore
 APP_SERVICES=(shopware async_worker low_priority_worker scheduler)
 APP_SERVICE=shopware
@@ -31,6 +33,9 @@ STATE_DIR="$CE_DIR/state"
 info() { printf '\033[1;34m==>\033[0m %s\n' "$*" >&2; }
 warn() { printf '\033[1;33mwarn:\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31merror:\033[0m %s\n' "$*" >&2; exit 1; }
+
+# stages that change the local shop (or run its console) must never be pointed at another database
+need_app_db() { [[ "$DB_NAME" == "$APP_DB" ]] || die "this stage works on the local shop: run it without CE_DB"; }
 
 # sql [mariadb args...] : run against the LOCAL database container only
 sql() {

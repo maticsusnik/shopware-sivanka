@@ -211,11 +211,52 @@
       "sivankaProductSlider": {
         "config": {
           "label": {
-            "badge": "Card badge"
+            "title": "Title",
+            "badge": "Card badge",
+            "selectionMode": "Which products",
+            "category": "Category",
+            "productLimit": "Number of products",
+            "onlyInStock": "Only products in stock",
+            "image": "Image"
+          },
+          "placeholder": {
+            "categoryRequired": "Select a category",
+            "categoryOptional": "All categories"
+          },
+          "mode": {
+            "manual": "Manual selection",
+            "from-category": "From category",
+            "best-sellers": "Best sellers",
+            "newest": "Newest",
+            "on-sale": "On sale",
+            "random": "Random",
+            "mix": "Mix"
+          },
+          "modeHelp": {
+            "manual": "Pick and order the products yourself.",
+            "from-category": "Products of the chosen category.",
+            "best-sellers": "Products with the most units sold first. If there are too few, the newest ones fill up the list.",
+            "newest": "Most recently added products first.",
+            "on-sale": "Only products with a crossed-out price, biggest discount first.",
+            "random": "A random selection that changes whenever the page cache is refreshed.",
+            "mix": "Some best sellers, some new and some random products, shuffled."
           },
           "helpText": {
             "badge": "The same badge is stamped on every product in this slider, e.g. \"Novo\" or \"Priljubljeno\". Leave empty for none."
           }
+        },
+        "picker": {
+          "products": "Products",
+          "searchPlaceholder": "Search by name or product number …",
+          "browse": "Browse products",
+          "position": "Order",
+          "price": "Price",
+          "sales": "Sold",
+          "createdAt": "Added",
+          "inactive": "Inactive, not shown",
+          "moveToTop": "Move to top",
+          "moveToBottom": "Move to bottom",
+          "empty": "No products picked. Search above or open \"Browse products\"."
         }
       }
     }

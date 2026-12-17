@@ -76,8 +76,10 @@ for f in sorted(os.listdir(outdir)):
         status = 'rejected' if why else 'auto' if r.get('confidence') == 'high' else 'review'
         take = status == 'auto' and d != 'reject' or status == 'review' and d == 'approve'
         if take:
-            accepted.append(dict(product_id=item['id'], number=item['number'], meta_title=r['meta_title'].strip(),
-                                 meta_description=r['meta_description'].strip(), keywords=r['keywords'].strip()))
+            # seo-prepare --missing: an empty cell changes nothing, so a field that has a value keeps it
+            keep = {k for k, v in item['current'].items() if v} if item.get('fill_only') else set()
+            accepted.append(dict(product_id=item['id'], number=item['number'],
+                                 **{k: '' if k in keep else r[k].strip() for k in ('meta_title', 'meta_description', 'keywords')}))
         stats[status + (' -> imported' if take else ' -> not imported')] += 1
         cur = item['current']
         rows.append([key, d, status, 'yes' if take else 'no', item['number'], item['name'],

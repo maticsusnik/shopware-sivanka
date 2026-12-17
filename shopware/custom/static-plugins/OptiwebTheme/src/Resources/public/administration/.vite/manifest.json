@@ -1,6 +1,6 @@
 {
   "main.js": {
-    "file": "assets/optiweb-theme-CYCr_0Lh.js",
+    "file": "assets/optiweb-theme-IXbesgGj.js",
     "name": "optiweb-theme",
     "src": "main.js",
     "isEntry": true,
@@ -9,7 +9,7 @@
       "module/optiweb-notice-bar/snippet/en-GB.json"
     ],
     "css": [
-      "assets/optiweb-theme-DcKGzQtk.css"
+      "assets/optiweb-theme-C3ILX_qm.css"
     ]
   },
   "module/optiweb-notice-bar/snippet/en-GB.json": {

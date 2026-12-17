@@ -1,0 +1,18 @@
+{% sw_extends '@Storefront/storefront/component/line-item/line-item.html.twig' %}
+
+{# The cash on delivery fee is shown in the order summary (summary-shipping.html.twig), not
+   among the products. The order history has no such summary, so there it stays a row. #}
+{% block component_line_item %}
+    {% if lineItem.type != 'sivanka_cod_fee' %}
+        {{ parent() }}
+    {% elseif activeRoute in ['frontend.account.order.page', 'frontend.account.order.single.page', 'widgets.account.order.detail'] %}
+        <li class="line-item line-item-product line-item-{{ lineItem.type }} sv-confirm-line sv-order-line">
+            <div class="sv-confirm-thumb invisible"></div>
+            <div class="sv-confirm-meta"><span class="sv-confirm-name">{{ lineItem.label }}</span></div>
+            <div class="sv-confirm-qty"></div>
+            <div class="sv-confirm-total">
+                {% sw_include '@Storefront/storefront/component/line-item/element/total-price.html.twig' %}
+            </div>
+        </li>
+    {% endif %}
+{% endblock %}

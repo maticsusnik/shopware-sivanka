@@ -1,5 +1,9 @@
-.sw-cms-el-config-sivanka-product-slider { display: grid; gap: 12px; }
+.sw-cms-el-config-sivanka-product-slider {
+    display: grid;
+    // minmax: the product table scrolls inside the modal instead of widening it
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
 
-
-
-
+    &__mode { margin-bottom: 4px; }
+    &__mode-help { color: var(--color-text-secondary-default, #52667a); font-size: 12px; }
+}

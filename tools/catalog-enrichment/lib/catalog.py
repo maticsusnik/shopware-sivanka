@@ -66,6 +66,10 @@ class Catalog:
         self.by_id = {p['id']: p for p in self.products}
         self.cat = {c['id']: c for c in self.categories}
         self.opt = {o['id']: o for o in self.options}
+        # (parent id, option id) -> existing product_configurator_setting id (runs before 2026-12 have no file)
+        cpath = os.path.join(d, 'configurator.jsonl')
+        rows = [json.loads(l) for l in open(cpath, encoding='utf-8')] if os.path.exists(cpath) else []
+        self.configurator = {(r['product'], r['option']): r['id'] for r in rows}
         self.groups = {}
         for o in self.options:
             g = self.groups.setdefault(o['group'], {'id': o['gid'], 'options': {}})
@@ -113,10 +117,50 @@ def content_hash(p):
                         .encode('utf-8')).hexdigest()
 
 
+def made_here(p):
+    """A variant parent this pipeline created (parent_…): it has no text of its own to read."""
+    return p['kind'] == 'parent' and (p['number'] or '').startswith('parent_')
+
+
+def is_new(p, hashes):
+    """Needs its first enrichment: never read by a finished run (state/content-hashes.json), or deleted in the Admin
+    and created again by the Minimax sync. Such a product has its old number but a new id and no data at all, which
+    shows as missing SEO (every product of a finished run got SEO)."""
+    return bool(p['name']) and not made_here(p) and (
+        p['number'] not in hashes or not (p['meta_title'] or p['meta_description']))
+
+
+def to_read(p, hashes, scope='active', only_new=False):
+    """Should props/SEO read this product? only_new: never-read products, active or not, variants included.
+    Otherwise: never-read or changed products in `scope`."""
+    if only_new:
+        return is_new(p, hashes)
+    return in_scope(p, scope) and not made_here(p) and hashes.get(p['number']) != content_hash(p)
+
+
+def lost_family(products, hashes, decisions):
+    """{product id: parent number}: re-created products (see is_new) whose number an approved family once contained.
+    Somebody deleted them there, so a person should decide whether they go back."""
+    was = {}
+    for key, d in decisions.items():
+        parts = key.split('|')
+        if parts[0] == 'variant' and d.get('decision') == 'approve' and len(parts) == 4:
+            for number in parts[3].split(','):
+                was[number] = parts[1]
+    return {p['id']: was[norm(p['number'])] for p in products if p['kind'] == 'simple' and p['number'] in hashes
+            and is_new(p, hashes) and norm(p['number']) in was}
+
+
 # ------------------------------------------------------------------ state (committed to git)
 def load_state(name, default):
     path = os.path.join(STATE, name)
     return json.load(open(path, encoding='utf-8')) if os.path.exists(path) else default
+
+
+def load_seo_hashes():
+    """SEO texts were written together with the properties up to 2026-11-05, so those hashes are the start."""
+    h = load_state('seo-hashes.json', None)
+    return load_state('content-hashes.json', {}) if h is None else h
 
 
 def save_state(name, data):

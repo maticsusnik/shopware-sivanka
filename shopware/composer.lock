@@ -4484,11 +4484,11 @@
         },
         {
             "name": "optiweb/sync",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "dist": {
                 "type": "path",
                 "url": "custom/static-plugins/OptiwebSync",
-                "reference": "4bbbe6affdd8d0624cd0beb5c629ab0f7a5d2f47"
+                "reference": "7cb51313cd2c77248dd9edff55540aae33695334"
             },
             "require": {
                 "shopware/core": "~6.7.0"
@@ -4517,11 +4517,11 @@
         },
         {
             "name": "optiweb/theme",
-            "version": "1.4.0",
+            "version": "1.5.0",
             "dist": {
                 "type": "path",
                 "url": "custom/static-plugins/OptiwebTheme",
-                "reference": "f539301b1ec7fd04e4d88acbf413ac02ba5f2ec1"
+                "reference": "6ee74f7b6e1a6c3611aa47a569e3743ba62168b4"
             },
             "require": {
                 "bacon/bacon-qr-code": "^3.0",

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""seo_prepare <run dir> [--gsc <Search Console export .zip>] [--batches N] [--only-changed]
+"""seo_prepare <run dir> [--gsc <Search Console export .zip>] [--batches N] [--missing | --only-changed]
 
 Writes <run>/seo/in/batch-<n>.json for the agents (spec: seo_SPEC.md). By default every active
 top-level product is included: Matic asked for all SEO to be rewritten (2026-11-03).
+--missing: only products without a meta title or description (active or not, variants included). Fields that
+already have a value stay as they are.
+--only-changed: never-read products plus products whose text changed since their SEO was written (overwrites it).
 --gsc: the Search Console "Performance on Search" export; its Queries.csv becomes `search_terms`
 (kept in <run>/gsc/). Without it, the run's existing gsc/Queries.csv is used if present.
 """
@@ -15,7 +18,7 @@ import sys
 import zipfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-from catalog import Catalog, content_hash, in_scope, load_state, strip_html  # noqa: E402
+from catalog import Catalog, in_scope, load_seo_hashes, made_here, strip_html, to_read  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('run')
@@ -24,6 +27,7 @@ ap.add_argument('--batches', type=int, default=10)
 ap.add_argument('--scope', choices=['active', 'inactive', 'all'], default='active')
 ap.add_argument('--append', action='store_true', help='add batches after the existing ones (e.g. a second, inactive pass)')
 ap.add_argument('--only-changed', action='store_true')
+ap.add_argument('--missing', action='store_true', help='only products without SEO; never overwrites a field')
 a = ap.parse_args()
 
 gdir = os.path.join(a.run, 'gsc')
@@ -44,15 +48,17 @@ if os.path.exists(qpath):
     terms.sort(key=lambda x: -x[1])
 
 c = Catalog(a.run)
-hashes = load_state('seo-hashes.json', {}) if a.only_changed else {}
+hashes = load_seo_hashes()
 items = []
 for p in c.products:
-    if not in_scope(p, a.scope):
-        continue
-    if hashes.get(p['number']) == content_hash(p):
+    if a.missing:
+        if not p['name'] or made_here(p) or (p['meta_title'] and p['meta_description']):
+            continue
+    elif not (to_read(p, hashes, a.scope) if a.only_changed else in_scope(p, a.scope)):
         continue
     mc = c.main_category(p)
     items.append({
+        **({'fill_only': True} if a.missing else {}),
         'id': p['id'], 'number': p['number'], 'name': p['name'],
         'short_description': strip_html(p['short_description']) or None,
         'description': strip_html(p['description'])[:4000] or None,

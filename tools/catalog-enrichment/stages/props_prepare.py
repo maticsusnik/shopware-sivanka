@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""props_prepare <run dir> [--all] [--batches N]
+"""props_prepare <run dir> [--new | --all] [--batches N]
 
 Writes <run>/props/in/batch-<n>.json for the agents that read products (spec: props_SPEC.md).
 Only active top-level products whose name/description changed since the last finished run are
-included, unless --all. Read-only on the shop.
+included, unless --all. --new: only products no finished run has ever read (active or not, variants
+included). Read-only on the shop.
 """
 import argparse
 import json
@@ -11,23 +12,24 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-from catalog import Catalog, content_hash, in_scope, load_state, strip_html  # noqa: E402
+from catalog import Catalog, in_scope, load_state, strip_html, to_read  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('run')
 ap.add_argument('--all', action='store_true', help='ignore content-hashes.json, read every product')
+ap.add_argument('--new', action='store_true', help='only products never read before')
 ap.add_argument('--batches', type=int, default=8)
 ap.add_argument('--scope', choices=['active', 'inactive', 'all'], default='active')
 ap.add_argument('--append', action='store_true', help='add batches after the existing ones (e.g. a second, inactive pass)')
 a = ap.parse_args()
 
 c = Catalog(a.run)
-hashes = {} if a.all else load_state('content-hashes.json', {})
+if a.all and a.new:
+    ap.error('--all and --new exclude each other')
+hashes = load_state('content-hashes.json', {})
 items = []
 for p in c.products:
-    if not in_scope(p, a.scope):
-        continue
-    if hashes.get(p['number']) == content_hash(p):
+    if not (in_scope(p, a.scope) if a.all else to_read(p, hashes, a.scope, a.new)):
         continue
     mc = c.main_category(p)
     items.append({
@@ -59,5 +61,5 @@ for i in range(n if items else 0):
     chunk = items[i * size:(i + 1) * size]
     if chunk:
         json.dump(chunk, open(os.path.join(out, f'batch-{first + i}.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(f'{len(items)} products to read ({"all" if a.all else "new or changed"}), '
+print(f'{len(items)} products to read ({"all" if a.all else "new" if a.new else "new or changed"}), '
       f'{len(os.listdir(out))} batches in {out}')

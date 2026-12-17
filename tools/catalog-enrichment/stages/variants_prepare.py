@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""variants_prepare <run dir> [--batches N] [--scope active|all] : candidate clusters -> variants/in/.
+"""variants_prepare <run dir> [--new] [--batches N] [--scope active|all] : candidate clusters -> variants/in/.
 
 A product's *stem* is its name without what usually varies inside a family: numbers with units (mm, cm,
 m, g, ml, l, kos, par …), sizes, colour words, shade/model codes (B.1009, N3, 6CF), "ali", brackets.
@@ -10,6 +10,10 @@ Existing variants take part too: a variant carries `family` (its parent, groups 
 variants of one parent always land in the same cluster. A cluster goes to the agents when it holds at least
 one standalone product, or two existing families (merge candidates). The agents (variants_SPEC.md) decide
 which products are one product in versions; they may extend or merge existing families.
+
+--new: only clusters with a standalone product no finished run has read. The older products and families of
+those clusters stay in, so a new product can join a family or form one with an existing standalone product.
+`was_in_family`: the product was deleted from that family in the Admin and re-created by the Minimax sync.
 """
 import argparse
 import collections
@@ -19,15 +23,18 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-from catalog import Catalog, strip_html  # noqa: E402
+from catalog import Catalog, is_new, load_state, lost_family, strip_html  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('run')
 ap.add_argument('--batches', type=int, default=16)
 ap.add_argument('--scope', choices=['active', 'all'], default='all', help='all = inactive products too')
+ap.add_argument('--new', action='store_true', help='only clusters with a never-read standalone product')
 ap.add_argument('--max', type=int, default=80, help='largest cluster')
 a = ap.parse_args()
 c = Catalog(a.run)
+hashes = load_state('content-hashes.json', {})
+lost = lost_family(c.products, hashes, load_state('decisions.json', {}))
 
 COLOURS = (r'ČRN|BEL|RDEČ|MODR|MODER|ZELEN|RUMEN|VIJOLIČN|RJAV|SIV|ROZA|ROZ|ORANŽN|BEŽ|KREM|ZLAT|SREBRN|BRONZ|NIKE?LJ?|'
            r'STARO|PROZOR|TRANSPARENT|BORDO|TEMNO|SVETLO|NARAVN|MAT|SVETLEČ|PISAN|ČRNO|BELO|TURKIZ|LILA|OKER|KAKI|'
@@ -62,7 +69,7 @@ def family_of(p):
 
 
 pool = [p for p in c.products if p['name'] and p['kind'] in ('simple', 'variant')
-        and (a.scope == 'all' or p['active'] or p['kind'] == 'variant')]
+        and (a.scope == 'all' or p['active'] or p['kind'] == 'variant' or (a.new and is_new(p, hashes)))]
 # a whole existing family clusters as one unit, under the stem most of its members have
 unit_of, units = {}, collections.defaultdict(list)
 for p in pool:
@@ -135,8 +142,11 @@ for i, (st, keys) in enumerate(sorted(clusters.items())):
     families = sum(1 for k in keys if k[0] == 'fam')
     if not (standalone >= 1 and len(keys) >= 2 or families >= 2) or len(ps) > a.max * 2:
         continue
+    if a.new and not any(p['kind'] == 'simple' and is_new(p, hashes) for p in ps):
+        continue
     out_clusters.append({'cluster': f'c-{i}', 'stem': st, 'products': [{
-        'id': p['id'], 'number': p['number'], 'name': p['name'], 'active': bool(p['active']),
+        'id': p['id'], 'number': p['number'], 'name': p['name'], 'active': bool(p['active']), 'new': is_new(p, hashes),
+        **({'was_in_family': lost[p['id']]} if p['id'] in lost else {}),
         'family': family_of(p),
         'price': (p['price_gross'] or (c.by_id.get(p['parent'] or '', {}).get('price_gross')) or [None])[0],
         'stock': p['stock'],
@@ -165,4 +175,8 @@ for j, b in enumerate(batches):
 n = sum(len(x['products']) for x in out_clusters)
 fam_clusters = sum(1 for x in out_clusters if any(p['family'] for p in x['products']))
 print(f'{len(out_clusters)} candidate clusters with {n} products ({fam_clusters} touch an existing family), '
-      f'{sum(1 for b in batches if b)} batches')
+      f'{sum(1 for b in batches if b)} batches; {len(lost)} products were deleted from a family and re-created')
+if a.new:
+    inside = {p['id'] for x in out_clusters for p in x['products']}
+    alone = [p for p in c.products if p['kind'] == 'simple' and is_new(p, hashes) and p['id'] not in inside]
+    print(f'{len(alone)} new products have no similar product: ' + ', '.join(p['number'] for p in alone))

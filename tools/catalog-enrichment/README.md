@@ -47,12 +47,32 @@ cd tools/catalog-enrichment
 
 `RUN=<name> ./enrich.sh …` works on a run other than the latest.
 
+## New products only (variants + their properties + missing SEO)
+
+Works on the dump in its own database, so the local shop keeps its data and keeps running.
+
+```bash
+./enrich.sh load <fresh prod dump.sql[.gz]>        # -> database shopware_enrich, replaced on every load
+CE_DB=shopware_enrich ./enrich.sh extract          # the stages below read the run folder, they need no CE_DB
+./enrich.sh variants-prepare --new                 # clusters with a new product; older products and families stay in
+./enrich.sh props-prepare --new
+./enrich.sh seo-prepare --missing                  # products without title/description; never overwrites a field
+#    agents, *-validate, a person decides, review, *-validate, build: as in a full run
+#    import on prod, then ./enrich.sh finish
+```
+
+"New" = never read by a finished run, or deleted in the Admin and re-created empty by the Minimax sync (same number,
+new id). The latter carry `was_in_family`, and the review file says which family they were deleted from.
+The import updates existing products by `id`: a standalone product becomes a variant of a new or an existing parent.
+`restore`, `import-local` and `collapse` refuse to run with `CE_DB` set. `verify` needs `restore` of the same dump first.
+
 ## What is kept where
 
 | Path | In git | Content |
 |---|---|---|
 | `state/decisions.json` | yes | every approve/reject, keyed by `kind\|product number\|group\|value`. Product numbers are Minimax codes, so decisions survive any dump. A rejected proposal is never offered again. |
 | `state/content-hashes.json` | yes | hash of name + short description + description per product number, as of the last finished run. `props-prepare` skips unchanged products (`--all` reads everything). |
+| `state/seo-hashes.json` | yes | the same for SEO texts, written by `finish`; until then the content hashes count. |
 | `runs/<run>/` | no | data extract, snapshot, review files, import files, rollback lists. Contains shop data: stays local. |
 | `runs/backups/` | no | the local DB as it was before each `restore` |
 
@@ -75,6 +95,7 @@ and the content hashes of the 1,276 products read back then.
 
 | Stage | File | Reads | Writes |
 |---|---|---|---|
+| load | `stages/load.sh` | dump file | database `shopware_enrich` next to the local one |
 | restore | `stages/restore.sh` | dump file | local DB (domains → local, mail off, Minimax tasks inactive, order export off, admin/shopware) |
 | extract | `stages/extract.sh`, `snapshot.sh`, `summary.py` | local DB (SELECT only) | `data/*.jsonl`, `snapshot.tsv`, `summary.md` |
 | props | `props_prepare.py`, `props_SPEC.md`, `props_validate.py` | data, agent output, decisions | `props/review.csv`, `props/accepted.jsonl` |

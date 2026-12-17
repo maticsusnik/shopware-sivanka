@@ -4,6 +4,7 @@
 # Production is never contacted: the dump is a file Matic downloaded himself.
 set -euo pipefail
 source "$(dirname "$0")/../config.sh"
+need_app_db
 
 DUMP="${1:-}"; YES=0
 [[ "${2:-}" == "-y" ]] && YES=1
@@ -51,12 +52,16 @@ UPDATE sales_channel_domain SET url = REPLACE(url, '${PROD_URL/www./}', '$LOCAL_
 SELECT url FROM sales_channel_domain;
 SQL
 
-info "disabling mail delivery and the Optiweb (Minimax) scheduled tasks"
+info "disabling mail delivery, apps + webhooks and the Optiweb (Minimax) scheduled tasks"
 sql "$DB_NAME" -t <<'SQL'
 DELETE FROM system_config WHERE configuration_key IN ('core.mailerSettings.disableDelivery', 'core.mailerSettings.emailAgent');
 INSERT INTO system_config (id, configuration_key, configuration_value, sales_channel_id, created_at)
 VALUES (UNHEX(REPLACE(UUID(), '-', '')), 'core.mailerSettings.disableDelivery', '{"_value": true}', NULL, NOW(3));
 UPDATE system_config SET configuration_value = '{"_value": false}' WHERE configuration_key = 'OptiwebSync.config.enableOrderExport';
+-- a copy with prod's shop ID and live webhooks makes app backends (Stripe) move the prod shop to localhost
+UPDATE webhook SET active = 0;
+UPDATE app SET active = 0;
+DELETE FROM system_config WHERE configuration_key IN ('core.app.shopId', 'core.app.shopIdV2');
 UPDATE scheduled_task SET status = 'inactive' WHERE scheduled_task_class LIKE 'Optiweb%' OR name LIKE 'optiweb%';
 SELECT name, status FROM scheduled_task WHERE name LIKE 'optiweb%' ORDER BY name;
 SQL

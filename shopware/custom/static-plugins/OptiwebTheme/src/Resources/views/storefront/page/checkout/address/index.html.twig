@@ -105,7 +105,7 @@
                    in the cart, not here #}
                 {% block page_checkout_address_products %}
                     <ul class="sv-step-items list-unstyled">
-                        {% for lineItem in page.cart.lineItems %}
+                        {% for lineItem in page.cart.lineItems|filter(item => item.type != 'sivanka_cod_fee') %}
                             <li class="sv-confirm-line sv-step-line">
                                 <div class="sv-confirm-thumb">
                                     {% sw_include '@Storefront/storefront/component/line-item/element/image.html.twig' with {

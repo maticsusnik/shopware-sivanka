@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/page/checkout/summary/summary-shipping.html.twig' %}
+
+{% block page_checkout_summary_shippings %}
+    {{ parent() }}
+
+    {# Cash on delivery fee (CashOnDeliveryFeeProcessor) #}
+    {% for item in (summary.lineItems ?? [])|filter(item => item.type == 'sivanka_cod_fee') %}
+        <dt class="col-7 checkout-aside-summary-label sv-cod-fee">{{ item.label }}</dt>
+        <dd class="col-5 checkout-aside-summary-value sv-cod-fee">{{ item.price.totalPrice|currency(isoCode) }}</dd>
+    {% endfor %}
+{% endblock %}
