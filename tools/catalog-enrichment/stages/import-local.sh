@@ -4,6 +4,7 @@
 # On prod the same files go in through the Admin (import/README.md).
 set -euo pipefail
 source "$(dirname "$0")/../config.sh"
+need_app_db
 R="$(current_run)"; I="$R/import"
 [[ -d "$I" ]] || die "no $I: run ./enrich.sh build first"
 

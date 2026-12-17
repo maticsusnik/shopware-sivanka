@@ -53,7 +53,8 @@ def check(item, p):
                 return f'number {n} not in evidence'
     if g == 'Material' and not any(st in squash(ev) for st in MATERIAL_STEMS[v]):
         return 'material word not in evidence'
-    if g == 'Barva' and squash(v)[:3] not in squash(ev) and not (v == 'Staro zlato' and 'starozlat' in squash(ev)):
+    if g == 'Barva' and squash(v)[:3] not in squash(ev) and not (v == 'Staro zlato' and 'starozlat' in squash(ev)) \
+            and not (v == 'Prozorna' and 'transparent' in squash(ev)):
         return 'colour word not in evidence'
     if g == 'Blagovna znamka' and not any(len(t) >= 3 and unaccent(t) in unaccent(squash(ev))
                                           for t in [squash(v)] + [x.casefold() for x in v.split()]):

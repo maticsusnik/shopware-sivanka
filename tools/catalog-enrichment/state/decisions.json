@@ -19359,6 +19359,11 @@
   "decision": "approve",
   "note": ""
  },
+ "variant|parent_AUSTERMANN-STEP-6-PREJA-ZA-PLETENJE-150-|family|step6 150g b.605,step6 150g b.612,step6 150g b.613,step6 150g b.614,step6 150g b.620,step6 150g b.623,step6 150g b.624,step6 150g b.626,step6 150g b.627,step6 150g b.629,step6 150g b.679,step6 150g b.682,step6 150g b.713,step6 150g b.715,step6 150g b.717,step6 150g b.720,step6 150g b.731,step6 150g b.732,step6 150g b.733,step6 150g b.734,step6 150g b.736,step6 150g b.738,step6 150g b.742,step6 150g b.743,step6 150g b.782,step6 150g b.785,step6 150g b.786,step6 150g b.788,step6 150g b.800,step6 150g b.805,step6 150g b.807,step6 150g b.811,step6 150g b.812,step6 150g b.813,step6 150g b.814,step6 150g b.815,step6 150g b.818,step6 150g b.819,step6 150g b.822,step6 150g b.825,step6 150g b.826,step6 150g b.828,step6 150g b.829,step6 150g b.830,step6 150g b.831,step6 150g b.832,step6 150g b.833,step6 150g b.834,step6 150g b.835,step6 150g b.863,step6 150g b.866,step6 b.628,step6 b.827,step6 b.867,step6 b.869,step6 b.870,step6 b.876,step6 b.877": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
+ },
  "variant|parent_AUSTERMANN-STEP-6-PREJA-ZA-PLETENJE-150-|family|step6 150g b.605,step6 150g b.612,step6 150g b.613,step6 150g b.614,step6 150g b.620,step6 150g b.623,step6 150g b.624,step6 150g b.626,step6 150g b.627,step6 150g b.629,step6 150g b.679,step6 150g b.682,step6 150g b.713,step6 150g b.715,step6 150g b.717,step6 150g b.720,step6 150g b.731,step6 150g b.732,step6 150g b.733,step6 150g b.734,step6 150g b.736,step6 150g b.742,step6 150g b.743,step6 150g b.782,step6 150g b.785,step6 150g b.786,step6 150g b.788,step6 150g b.800,step6 150g b.805,step6 150g b.807,step6 150g b.811,step6 150g b.812,step6 150g b.813,step6 150g b.814,step6 150g b.815,step6 150g b.818,step6 150g b.819,step6 150g b.822,step6 150g b.825,step6 150g b.826,step6 150g b.828,step6 150g b.829,step6 150g b.830,step6 150g b.831,step6 150g b.832,step6 150g b.833,step6 150g b.834,step6 150g b.835,step6 150g b.863,step6 150g b.866,step6 b.628,step6 b.827,step6 b.867,step6 b.869": {
   "date": "2026-11-05",
   "decision": "approve",
@@ -19398,6 +19403,11 @@
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: high-confidence families approved"
+ },
+ "variant|parent_BABY-MERINO-SOFT-PREJA-50-G|family|baby merino soft b.075,baby merino soft b.213,baby merino soft b.321,baby merino soft b.402,baby merino soft b.561,baby merino soft b.690,baby merino soft b.746,baby merino soft b.769": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_BARVA-ZA-POVRSINO-USNJA-ISTANTANEO-250-M|family|750301,750302": {
   "date": "2026-11-03",
@@ -19484,6 +19494,11 @@
   "decision": "approve",
   "note": "Matic 2026-11-03: round two (inactive + merges), all confidence levels approved for local check"
  },
+ "variant|parent_CIRCULO-ENCANTO-PREJA|family|encanto b.1013,encanto b.2307,encanto b.2550,encanto b.3754,encanto b.4283,encanto b.5556,encanto b.7031,encanto b.7577,encanto b.7650,encanto b.8176,encanto b.8473,encanto b.8990": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
+ },
  "variant|parent_CIRCULO-ENCANTO-PREJA|family|encanto b.1013,encanto b.2550,encanto b.3754,encanto b.4283,encanto b.5556,encanto b.7031,encanto b.7577,encanto b.7650,encanto b.8176,encanto b.8473,encanto b.8990": {
   "date": "2026-11-03",
   "decision": "approve",
@@ -19511,6 +19526,11 @@
  },
  "variant|parent_DEKORATIVNA-ZAPONKA|family|417740,417741": {
   "date": "2026-11-05",
+  "decision": "approve",
+  "note": ""
+ },
+ "variant|parent_DNO-ZA-TORBICO|family-back|335890,335892,335899": {
+  "date": "2026-12-17",
   "decision": "approve",
   "note": ""
  },
@@ -19736,6 +19756,11 @@
  },
  "variant|parent_GUMA-SVIG-COMP-GOLD-1-2-MM|family|705121 caramel,705121 črna": {
   "date": "2026-11-05",
+  "decision": "approve",
+  "note": ""
+ },
+ "variant|parent_GUMA-SVIG-DIAMANTINO-1-2-MM|family|705221,705321": {
+  "date": "2026-12-17",
   "decision": "approve",
   "note": ""
  },
@@ -19983,6 +20008,11 @@
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: round two (inactive + merges), all confidence levels approved for local check"
+ },
+ "variant|parent_KLEKLJANA-CIPKA-25-MM-ART-1760|family|41760 aa,41760 ww": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_KONCNIK-ZA-PAS-SREBRN|family|700630,700640,700825": {
   "date": "2026-11-03",
@@ -20293,6 +20323,11 @@
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: high-confidence families approved"
+ },
+ "variant|parent_MERINOS-EXTRA-PREJA-100-G|family|merinos extra b.081,merinos extra b.087,merinos extra b.090,merinos extra b.109,merinos extra b.145,merinos extra b.155,merinos extra b.158,merinos extra b.162,merinos extra b.186,merinos extra b.200,merinos extra b.227,merinos extra b.229,merinos extra b.285,merinos extra b.300,merinos extra b.324,merinos extra b.336,merinos extra b.337,merinos extra b.357,merinos extra b.362,merinos extra b.400,merinos extra b.417,merinos extra b.426,merinos extra b.550,merinos extra b.563,merinos extra b.595,merinos extra b.618,merinos extra b.647,merinos extra b.701,merinos extra b.704,merinos extra b.755": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_MERINOS-EXTRA-PREJA-100-G|family|merinos extra b.081,merinos extra b.087,merinos extra b.109,merinos extra b.145,merinos extra b.158,merinos extra b.186,merinos extra b.200,merinos extra b.227,merinos extra b.229,merinos extra b.285,merinos extra b.324,merinos extra b.336,merinos extra b.337,merinos extra b.357,merinos extra b.362,merinos extra b.400,merinos extra b.417,merinos extra b.426,merinos extra b.550,merinos extra b.563,merinos extra b.595,merinos extra b.618,merinos extra b.647,merinos extra b.701,merinos extra b.704,merinos extra b.755": {
   "date": "2026-11-03",
@@ -20729,6 +20764,11 @@
   "decision": "approve",
   "note": "Matic 2026-11-03: round two (inactive + merges), all confidence levels approved for local check"
  },
+ "variant|parent_PRITISKAC-KOVINSKI|family-back|341161,341164,341168,341169,341172,341180,341244,341246,341248,341249,341252,341253,341254,341260,341811,341812": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
+ },
  "variant|parent_PRITISKAC-KOVINSKI|family|341161,341164,341168,341169,341172,341180,341244,341246,341248,341249,341252,341253,341254,341260,341811,341812": {
   "date": "2026-11-05",
   "decision": "approve",
@@ -20744,6 +20784,11 @@
   "decision": "approve",
   "note": "Matic 2026-11-03: medium-confidence families approved"
  },
+ "variant|parent_PRITISKAC-PLASTICNI|family-back|347106,347153,347155,347156,347159,347160,347161": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
+ },
  "variant|parent_PRITISKAC-PLASTICNI|family|347106,347153,347155,347156,347159,347160,347161": {
   "date": "2026-11-03",
   "decision": "approve",
@@ -20753,6 +20798,11 @@
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: high-confidence families approved"
+ },
+ "variant|parent_PRITISKACI-ANORAK|family-back|390301,390307,390310,390314,390330,390332,390334,390339,390376": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_PRITISKACI-ANORAK|family|390301,390307,390310,390314,390330,390332,390334,390339,390376": {
   "date": "2026-11-05",
@@ -20796,6 +20846,11 @@
  },
  "variant|parent_PRITISKACI-SPORT-15-MM|family|390199,390200": {
   "date": "2026-11-05",
+  "decision": "approve",
+  "note": ""
+ },
+ "variant|parent_PRT-ZA-VEZENJE|family-back|201347,201358,201359,570007,570009,570012,570015,570025,570027,570032,570034,570036,570048,570080": {
+  "date": "2026-12-17",
   "decision": "approve",
   "note": ""
  },
@@ -21314,10 +21369,20 @@
   "decision": "approve",
   "note": ""
  },
+ "variant|parent_VSIVNA-KLEKLJANA-CIPKA-ART-5520|family|45520 aa,45520 ww": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
+ },
  "variant|parent_YARN-ART-TWEED-PREJA-100-G|family|tweed b.220,tweed b.221,tweed b.225,tweed b.227,tweed b.228,tweed b.229,tweed b.230,tweed b.231,tweed b.232,tweed b.233,tweed b.234": {
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: round two (inactive + merges), all confidence levels approved for local check"
+ },
+ "variant|parent_YARNERGY-MERINO-SOCK-PREJA-ZA-NOGAVICE-5|family|merino sock b.055,merino sock b.112,merino sock b.261": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_ZADRGA-3CF-O-METALIZIRANA|family|302440,302450,302460": {
   "date": "2026-11-03",
@@ -21528,6 +21593,11 @@
   "date": "2026-11-03",
   "decision": "approve",
   "note": "Matic 2026-11-03: high-confidence families approved"
+ },
+ "variant|parent_ZAMENLJIVA-VRVICA-KNITPRO|family|10674,10676,10677": {
+  "date": "2026-12-17",
+  "decision": "approve",
+  "note": ""
  },
  "variant|parent_ZAMENLJIVA-VRVICA-KNITPRO|family|10674,10677": {
   "date": "2026-11-03",

@@ -27,7 +27,7 @@ values must be consistent across products.
 
 | Group | Use for | Value format (examples) |
 |---|---|---|
-| Barva | colour of this product | exactly one of: Bela, Bronz, Črna, Modra, Nikelj, Prozorna, Rdeča, Rumena, Srebrna, Staro zlato, Vijolična, Zelena, Zlata, Rjava, Bež, Krem, Siva, Roza, Oranžna (metal finishes: nikelj/nikel → Nikelj, staro zlato → Staro zlato). Multicolour/assorted → skip |
+| Barva | colour of this product | exactly one of: Bela, Bronz, Črna, Modra, Nikelj, Prozorna, Rdeča, Rumena, Srebrna, Staro zlato, Vijolična, Zelena, Zlata, Rjava, Bež, Krem, Smetana, Siva, Roza, Oranžna (metal finishes: nikelj/nikel → Nikelj, staro zlato → Staro zlato). Multicolour/assorted → skip |
 | Velikost | nominal size/diameter of hardware: buttons, snaps, rivets, rings, buckles, magnets, carabiners, eyelets | `15mm`, `1,5mm` (comma decimals, no space) |
 | Širina | width of tapes, ribbons, elastics, webbing, lace, velcro, straps | `25mm` |
 | Dolzina | length of zips, cords, straps, circular-needle cable, rulers, measuring tapes | `60cm` (convert m → cm only if stated in m for a zip/cord, e.g. 1,5 m → `150cm`) |

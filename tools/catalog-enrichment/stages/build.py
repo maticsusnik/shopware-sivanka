@@ -27,7 +27,7 @@ def jsonl(*parts):
     return [json.loads(l) for l in open(path, encoding='utf-8')] if os.path.exists(path) else []
 
 
-NEW_COLOR_HEX = {'Rjava': '#8b5a2b', 'Bež': '#d8c3a5', 'Krem': '#f5ecd7', 'Siva': '#9e9e9e', 'Roza': '#f4a6c1',
+NEW_COLOR_HEX = {'Rjava': '#8b5a2b', 'Bež': '#d8c3a5', 'Krem': '#f5ecd7', 'Smetana': '#fbf3dc', 'Siva': '#9e9e9e', 'Roza': '#f4a6c1',
                  'Oranžna': '#f28c28'}
 steps = []
 
@@ -99,7 +99,7 @@ if seo:
                   [[a['product_id'], a['number'], a.get('meta_title'), a.get('meta_description'), a.get('keywords')]
                    for a in seo])
     steps.append(('03-product-seo.csv', 'Sivanka – product SEO update (`sivanka_product_seo_update`)', n,
-                  'Rewrites title, description and keywords of every listed product.'))
+                  'Sets title, description and keywords of the listed products (an empty cell changes nothing).'))
 
 # categories for products that had none (also feeds the variant parents below) ----------------
 cats = jsonl('categories', 'accepted.jsonl')
@@ -141,7 +141,7 @@ if fams:
             use_media = g in MEDIA_GROUPS and sum(1 for x in covers if x) * 2 >= len(covers) and len(set(filter(None, covers))) > 1
             media_options += sum(1 for x in covers if x) if use_media else 0
             for pos, (oid, (val, cv)) in enumerate(sorted(opts.items(), key=lambda x: natural(x[1][0]))):
-                conf.append([stable_id('configurator', fam['parent_id'], oid), fam['parent_id'], oid, pos,
+                conf.append([c.configurator.get((fam['parent_id'], oid)) or stable_id('configurator', fam['parent_id'], oid), fam['parent_id'], oid, pos,
                              (cv or '') if use_media else ''])
         # Listing: no parent card and no single "main" variant; every variant group is expanded, so each
         # combination (e.g. every colour, or every colour x size) is its own card. Shopware ignores the
@@ -168,16 +168,18 @@ if fams:
     n_existing = sum(1 for f in fams if f.get('existing'))
     steps.append(('05-variant-parents.csv', 'Default product (`default_product`)', n,
                   'Empty parents, numbers `parent_…` (Minimax does not know them and leaves them alone): '
-                  f'{n - n_existing} new, {n_existing} existing ones updated (name, price, categories).'))
+                  f'{n - n_existing} new, {n_existing} existing ones (categories of new members added).'))
     n = write_csv(os.path.join(imp, '06-variant-configurator.csv'), ['id', 'product_id', 'option_id', 'position', 'media_id'], conf)
     steps.append(('06-variant-configurator.csv', 'Default variant configuration settings (`default_variant_configuration_settings`)',
                   n, f'Selector options per parent in natural order; {media_options} colour/motif options show the variant photo. '
                   'Must come before 07: attaching a child reuses the row for the same parent + option.'))
     n = write_csv(os.path.join(imp, '07-variant-children.csv'), ['id', 'parent_id', 'product_number', 'optionIds'], children)
     steps.append(('07-variant-children.csv', 'Default product (`default_product`)', n,
-                  'Attaches existing products to their parent. They keep their own number, name, price and stock.'))
+                  'Updates existing products (matched by `id`): attaches them to their parent. They keep their own number, '
+                  f'name, price and stock. {sum(1 for f in fams for m in f["members"] if m["new"])} products are newly attached, '
+                  'the rest already are variants of that parent.'))
     # 12 parent covers: a parent (parent_…) shows the photo of its best variant (active, with a photo, most stock).
-    # Every parent of the shop that has none, plus this run's families. cover.media.id reuses the variant's media
+    # Only this run's families, and only parents without a cover. cover.media.id reuses the variant's media
     # file, nothing is uploaded.
     kids = collections.defaultdict(list)
     for p in c.products:
@@ -189,9 +191,7 @@ if fams:
             for other in f.get('merged_parents') or []:
                 kids[other] = [k for k in kids[other] if k['id'] != m['id']]
     covers = []
-    targets = {p['id']: p['number'] for p in c.products if p['kind'] == 'parent' and str(p['number']).startswith('parent_')
-               and not p.get('cover_media_id')}
-    targets.update({f['parent_id']: f['parent_number'] for f in fams})
+    targets = {f['parent_id']: f['parent_number'] for f in fams}
     for pid, number in sorted(targets.items(), key=lambda x: x[1]):
         best = sorted((k for k in kids.get(pid, []) if k.get('cover_media_id')),
                       key=lambda k: (not k['active'], -(k['stock'] or 0), k['number']))

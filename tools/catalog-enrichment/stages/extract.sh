@@ -10,6 +10,7 @@ mkdir -p "$D"
 V="UNHEX('$LIVE_VERSION')"; SL="UNHEX('$LANG_SL')"
 q() { sql "$DB_NAME" -N -B --raw -e "$1"; }
 
+info "database: $DB_NAME"
 info "products -> $D/products.jsonl"
 q "SELECT JSON_OBJECT(
   'id', LOWER(HEX(p.id)), 'parent', LOWER(HEX(p.parent_id)), 'number', p.product_number,
@@ -48,6 +49,9 @@ FROM property_group_option o
 JOIN property_group g ON g.id = o.property_group_id
 JOIN property_group_option_translation ot ON ot.property_group_option_id = o.id AND ot.language_id = $SL
 JOIN property_group_translation gt ON gt.property_group_id = o.property_group_id AND gt.language_id = $SL" > "$D/options.jsonl"
+
+q "SELECT JSON_OBJECT('id', LOWER(HEX(id)), 'product', LOWER(HEX(product_id)), 'option', LOWER(HEX(property_group_option_id)))
+FROM product_configurator_setting WHERE product_version_id = $V" > "$D/configurator.jsonl"
 
 "$CE_DIR/stages/snapshot.sh" "$RUN_DIR/snapshot.tsv"
 python3 -I "$CE_DIR/stages/summary.py" "$RUN_DIR"

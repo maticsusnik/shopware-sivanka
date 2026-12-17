@@ -21,6 +21,8 @@ values). The shop owner wants families to be **complete**:
   every current variant of the kept family (and of any family merged into it) plus the new ones. A current
   variant keeps its current option values exactly (same group, same value); you may only add a value for a
   new group. Never drop a current variant from its family.
+- `new: true` marks the products this run is about. `was_in_family`: the product used to be in that family, was deleted
+  there and re-created. Propose it for that family if it fits and say so in `note`; a person decides.
 - A family you would leave exactly as it is: don't output it.
 
 ## A real family
