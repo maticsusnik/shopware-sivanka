@@ -1,0 +1,111 @@
+{% block optiweb_product_slider_picker %}
+    <div class="optiweb-product-slider-picker">
+        <div class="optiweb-product-slider-picker__add">
+            <sw-entity-single-select
+                    class="optiweb-product-slider-picker__search"
+                    entity="product"
+                    value=""
+                    :label="$t('sw-cms.elements.sivankaProductSlider.picker.products')"
+                    :placeholder="$t('sw-cms.elements.sivankaProductSlider.picker.searchPlaceholder')"
+                    :criteria="searchCriteria"
+                    :context="productContext"
+                    disable-auto-close
+                    @update:value="onToggle">
+                <template #result-item="{ item, index }">
+                    <sw-select-result :selected="isSelected(item)" v-bind="{ item, index }">
+                        <span class="optiweb-product-slider-picker__result">
+                            <sw-product-variant-info :variations="item.variation">
+                                {{ item.translated.name || item.name }}
+                            </sw-product-variant-info>
+                            <small>{{ item.productNumber }}</small>
+                        </span>
+                    </sw-select-result>
+                </template>
+            </sw-entity-single-select>
+
+            <mt-button
+                    class="optiweb-product-slider-picker__browse"
+                    variant="secondary"
+                    size="large"
+                    @click="showBrowser = true">
+                {{ $t('sw-cms.elements.sivankaProductSlider.picker.browse') }}
+            </mt-button>
+        </div>
+
+        <sw-data-grid
+                v-if="rows.length || isLoading"
+                class="optiweb-product-slider-picker__grid"
+                identifier="optiweb-product-slider-picker"
+                :data-source="rows"
+                :columns="columns"
+                :is-loading="isLoading"
+                :show-settings="true"
+                :show-selection="false">
+            <template #column-position="{ item }">
+                <sw-data-grid-column-position
+                        :value="rows"
+                        :item="item"
+                        show-value
+                        @position-changed="onPositionChanged" />
+            </template>
+
+            <template #preview-name="{ item }">
+                <sw-media-preview-v2 :source="item.product.cover ? item.product.cover.media : null" />
+            </template>
+            <template #column-name="{ item }">
+                <span :class="{ 'optiweb-product-slider-picker__name--inactive': !item.product.active }">
+                    <sw-product-variant-info :variations="item.product.variation">
+                        {{ item.product.translated.name || item.product.name }}
+                    </sw-product-variant-info>
+                    <sw-label v-if="!item.product.active" variant="warning" size="small">
+                        {{ $t('sw-cms.elements.sivankaProductSlider.picker.inactive') }}
+                    </sw-label>
+                </span>
+            </template>
+
+            <template #column-productNumber="{ item }">{{ item.product.productNumber }}</template>
+            <template #column-stock="{ item }">
+                {{ item.product.stock }}
+                <sw-color-badge :variant="stockColorVariantFilter(item.product.stock)" />
+            </template>
+            <template #column-price="{ item }">{{ grossPrice(item.product) }}</template>
+            <template #column-active="{ item }">
+                <mt-icon :name="item.product.active ? 'regular-checkmark-xs' : 'regular-times-s'" size="16px" />
+            </template>
+            <template #column-manufacturer="{ item }">
+                {{ item.product.manufacturer ? item.product.manufacturer.translated.name : '–' }}
+            </template>
+            <template #column-sales="{ item }">{{ item.product.sales }}</template>
+            <template #column-createdAt="{ item }">{{ dateFilter(item.product.createdAt) }}</template>
+
+            <template #actions="{ item }">
+                <sw-context-menu-item :disabled="item.position === 1" @click="afterMenuClosed(() => onMoveTo(item, 1))">
+                    {{ $t('sw-cms.elements.sivankaProductSlider.picker.moveToTop') }}
+                </sw-context-menu-item>
+                <sw-context-menu-item :disabled="item.position === rows.length" @click="afterMenuClosed(() => onMoveTo(item, rows.length))">
+                    {{ $t('sw-cms.elements.sivankaProductSlider.picker.moveToBottom') }}
+                </sw-context-menu-item>
+                <sw-context-menu-item variant="danger" @click="afterMenuClosed(() => onRemove(item))">
+                    {{ $t('global.default.remove') }}
+                </sw-context-menu-item>
+            </template>
+        </sw-data-grid>
+
+        <p v-else class="optiweb-product-slider-picker__empty">
+            {{ $t('sw-cms.elements.sivankaProductSlider.picker.empty') }}
+        </p>
+
+        <!-- sw-modal moves itself to the body, so the v-if needs an element that stays in place -->
+        <div v-if="showBrowser">
+            <sw-advanced-selection-product
+                    class="optiweb-product-slider-browser"
+                    store-key="optiwebProductSlider.product"
+                    :entity-columns="browserColumns"
+                    :entity-associations="browserAssociations"
+                    :criteria-filters="selectableFilters"
+                    :initial-selection="products"
+                    @selection-submit="onBrowserSubmit"
+                    @modal-close="showBrowser = false" />
+        </div>
+    </div>
+{% endblock %}

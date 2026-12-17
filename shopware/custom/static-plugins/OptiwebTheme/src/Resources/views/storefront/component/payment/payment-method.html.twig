@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/component/payment/payment-method.html.twig' %}
+
+{# Announce the cash on delivery fee before the method is picked; none for a pickup in the shop #}
+{% block component_payment_method_name %}
+    {{ parent() }}
+    {% set codFee = (config('OptiwebTheme.config.cashOnDeliveryFee') ?: 0) * context.currency.factor %}
+    {% if codFee > 0 and page.cart is defined and context.shippingMethod.technicalName != 'sivanka_pickup' and payment.handlerIdentifier == 'Shopware\\Core\\Checkout\\Payment\\Cart\\PaymentHandler\\CashPayment' %}
+        <span class="sv-payment-fee">+ {{ codFee|currency }}</span>
+    {% endif %}
+{% endblock %}

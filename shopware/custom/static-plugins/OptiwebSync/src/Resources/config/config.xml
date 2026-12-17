@@ -30,6 +30,13 @@
         </input-field>
 
         <input-field type="text">
+            <name>codFeeItemCode</name>
+            <label>Minimax item for the cash on delivery fee (code or name)</label>
+            <label lang="de-DE">Minimax-Artikel für die Nachnahmegebühr (Code oder Name)</label>
+            <helpText>Code or exact name of the Minimax item the cash on delivery fee points to. Leave empty for "PLAČILO PO POVZETJU". The amount of the fee is set in the theme plugin (Cart).</helpText>
+        </input-field>
+
+        <input-field type="text">
             <name>warehouseCode</name>
             <label>Minimax warehouse (code or name)</label>
             <label lang="de-DE">Minimax-Lager (Code oder Name)</label>

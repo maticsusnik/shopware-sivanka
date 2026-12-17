@@ -4,8 +4,9 @@
     <span class="header-cart-icon">
         {% sw_icon 'cart2' style { pack: 'ow'} %}
     </span>
-    {% if page.cart.lineItems|length > 0 %}
-        <span class="badge bg-primary header-cart-badge">{{ page.cart.lineItems|length }}</span>
+    {% set cartCount = page.cart.lineItems|filter(item => item.type != 'sivanka_cod_fee')|length %}
+    {% if cartCount > 0 %}
+        <span class="badge bg-primary header-cart-badge">{{ cartCount }}</span>
     {% endif %}
     <span class="header-action-label">{{ 'checkout.cartTitle'|trans|striptags }}</span>
 {% endblock %}

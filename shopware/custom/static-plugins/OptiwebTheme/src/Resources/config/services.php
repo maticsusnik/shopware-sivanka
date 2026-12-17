@@ -2,6 +2,7 @@
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use OptiwebTheme\Core\Checkout\Cart\CashOnDeliveryFeeProcessor;
 use OptiwebTheme\Core\Checkout\Cart\MinimumOrderValueValidator;
 use OptiwebTheme\Core\Checkout\UpnQr\UpnQrService;
 use OptiwebTheme\Core\Content\Cms\CmsLink;
@@ -32,7 +33,9 @@ use OptiwebTheme\Storefront\Twig\GlobalTwigVariables;
 use OptiwebTheme\Storefront\Twig\JsonDecodeExtension;
 use OptiwebTheme\Storefront\Twig\LegalPageExtension;
 use Shopware\Core\Checkout\Cart\Delivery\DeliveryCalculator;
+use Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
+use Shopware\Core\Checkout\Cart\Tax\PercentageTaxRuleBuilder;
 use Shopware\Core\Checkout\Shipping\SalesChannel\ShippingMethodRoute;
 use Shopware\Core\Content\Category\Service\NavigationLoader;
 use Shopware\Core\Content\Media\Core\Application\AbstractMediaUrlGenerator;
@@ -129,6 +132,15 @@ return static function (ContainerConfigurator $configurator): void {
             service(CurrencyFormatter::class),
         ])
         ->tag('shopware.cart.validator');
+
+    // After everything else (core's last one, promotion on delivery, is -5100)
+    $services->set(CashOnDeliveryFeeProcessor::class)
+        ->args([
+            service(SystemConfigService::class),
+            service(QuantityPriceCalculator::class),
+            service(PercentageTaxRuleBuilder::class),
+        ])
+        ->tag('shopware.cart.processor', ['priority' => -6000]);
 
     // UPN QR for bank transfer ("Predračun"): thank-you page + order confirmation mail
     $services->set(UpnQrService::class)

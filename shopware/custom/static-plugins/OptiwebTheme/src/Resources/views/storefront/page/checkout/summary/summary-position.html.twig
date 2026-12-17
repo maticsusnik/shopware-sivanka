@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/page/checkout/summary/summary-position.html.twig' %}
+
+{# The cash on delivery fee is a line item, but the customer sees it as a row of its own
+   below shipping (summary-shipping.html.twig), so it is left out of the goods subtotal. #}
+{% block page_checkout_summary_position_value %}
+    {% set codFee = (summary.lineItems ?? [])|filter(item => item.type == 'sivanka_cod_fee')|reduce((sum, item) => sum + item.price.totalPrice, 0) %}
+    <dd class="col-5 checkout-aside-summary-value">
+        {{ (summary.price.positionPrice - codFee)|currency(isoCode) }}
+    </dd>
+{% endblock %}

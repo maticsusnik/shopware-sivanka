@@ -15,7 +15,7 @@ use Shopware\Core\System\SystemConfig\SystemConfigService;
  * 0 switches it off).
  *
  * "Goods" is the cart's position price — the subtotal of all line items including
- * discounts, without shipping — so it is the same figure the customer sees as the
+ * discounts, without shipping and the cash on delivery fee — so it is the same figure the customer sees as the
  * subtotal in the cart summary. The minimum is entered in the default currency and
  * converted with the currency factor.
  */
@@ -42,7 +42,8 @@ class MinimumOrderValueValidator implements CartValidatorInterface
             return;
         }
 
-        $goods = $cart->getPrice()->getPositionPrice();
+        // The cash on delivery fee is a position too, but not goods.
+        $goods = $cart->getPrice()->getPositionPrice() - CashOnDeliveryFeeProcessor::feeIn($cart->getLineItems());
 
         // Compare in cents, so 9.999999 from float maths never blocks a 10,00 € cart.
         if (round($goods, 2) >= round($minimum, 2)) {

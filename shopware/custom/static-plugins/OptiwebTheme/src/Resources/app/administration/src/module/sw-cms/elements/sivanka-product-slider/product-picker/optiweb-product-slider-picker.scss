@@ -1,0 +1,54 @@
+.optiweb-product-slider-picker {
+    &__add {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 12px;
+
+        .sw-field { margin-bottom: 0; }
+    }
+
+    &__result {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+
+        small { color: var(--color-text-secondary-default, #52667a); white-space: nowrap; }
+    }
+
+    // the grid is positioned absolutely for full-page lists; here it sits in the form
+    &__grid {
+        position: relative;
+        border: 1px solid var(--color-border-primary-default, #d1d9e0);
+        border-radius: 4px;
+    }
+
+    &__name--inactive { opacity: 0.6; }
+
+    &__empty {
+        padding: 24px;
+        border: 1px dashed var(--color-border-primary-default, #d1d9e0);
+        border-radius: 4px;
+        text-align: center;
+        color: var(--color-text-secondary-default, #52667a);
+    }
+}
+
+// Long names wrap beside the thumbnail, so number, stock and price stay in view. The browser
+// is a modal rendered outside of the picker, hence its own class.
+.optiweb-product-slider-picker,
+.optiweb-product-slider-browser {
+    .sw-data-grid.is--compact .sw-data-grid__body .sw-data-grid__cell--name {
+        .sw-data-grid__cell-content {
+            height: auto;
+            min-height: 42px;
+            padding-block: 5px;
+            line-height: 1.3;
+        }
+
+        .sw-data-grid__cell-content,
+        .sw-data-grid__cell-content * { white-space: normal; }
+    }
+}

@@ -2,7 +2,7 @@
     <div class="sw-cms-el-config-sivanka-product-slider">
         <mt-text-field
                 v-model="element.config.title.value.text"
-                label="Title"
+                :label="$t('sw-cms.elements.sivankaProductSlider.config.label.title')"
                 @change="$emit('element-update', element)" />
 
         <mt-text-field
@@ -11,42 +11,53 @@
                 :help-text="$t('sw-cms.elements.sivankaProductSlider.config.helpText.badge')"
                 @update:model-value="$emit('element-update', element)" />
 
-        <sw-single-select
-                :label="'Selection mode'"
-                :placeholder="'Choose mode'"
-                :options="selectionModeOptions"
-                v-model:value="selectionModeLocal"
-                :show-clearable-button="false" />
-
-        <div v-if="selectionModeLocal === 'manual'">
-            <sw-entity-multi-id-select
-                    :label="'Products'"
-                    entity="product"
-                    :repository="productRepository"
-                    v-model:value="productIdsLocal" />
+        <div>
+            <sw-single-select
+                    class="sw-cms-el-config-sivanka-product-slider__mode"
+                    :label="$t('sw-cms.elements.sivankaProductSlider.config.label.selectionMode')"
+                    :options="selectionModeOptions"
+                    v-model:value="selectionModeLocal"
+                    :show-clearable-button="false" />
+            <p class="sw-cms-el-config-sivanka-product-slider__mode-help">{{ modeHelpText }}</p>
         </div>
 
-        <div v-else>
+        <optiweb-product-slider-picker
+                v-if="selectionModeLocal === 'manual'"
+                v-model:value="productIdsLocal" />
+
+        <template v-else>
             <sw-entity-single-select
-                    :label="'Parent category'"
+                    :label="$t('sw-cms.elements.sivankaProductSlider.config.label.category')"
                     entity="category"
                     :repository="categoryRepository"
                     labelProperty="name"
                     :criteria="categoryCriteria"
                     :allowCreate="false"
-                    :placeholder="selectionModeLocal === 'random' ? 'All categories' : 'Select parent category'"
-                    :help-text="selectionModeLocal === 'random' ? 'Optional — without a category the slider shows random products from the whole shop.' : null"
+                    :required="isCategoryRequired"
+                    :placeholder="$t(isCategoryRequired
+                        ? 'sw-cms.elements.sivankaProductSlider.config.placeholder.categoryRequired'
+                        : 'sw-cms.elements.sivankaProductSlider.config.placeholder.categoryOptional')"
                     v-model:value="parentCategoryIdLocal"
                     show-clearable-button />
-        </div>
+
+            <mt-number-field
+                    v-model="element.config.productLimit.value"
+                    class="sw-cms-el-config-sivanka-product-slider__limit"
+                    number-type="int"
+                    :label="$t('sw-cms.elements.sivankaProductSlider.config.label.productLimit')"
+                    :min="1"
+                    :max="50"
+                    @update:model-value="onElementUpdate" />
+
+            <mt-switch
+                    v-model="element.config.onlyInStock.value"
+                    :label="$t('sw-cms.elements.sivankaProductSlider.config.label.onlyInStock')"
+                    @update:model-value="onElementUpdate" />
+        </template>
 
         <sw-media-field
-                :label="'Image'"
+                :label="$t('sw-cms.elements.sivankaProductSlider.config.label.image')"
                 :allowEmpty="true"
                 v-model:value="imageIdLocal" />
     </div>
 {% endblock %}
-
-
-
-

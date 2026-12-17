@@ -38,6 +38,15 @@
             <helpText lang="en-GB">Minimum value of the goods in the cart (gross, without shipping) needed to place an order. The customer sees a notice in the cart and at checkout. Leave empty or 0 to switch it off.</helpText>
         </input-field>
 
+        <input-field type="float">
+            <name>cashOnDeliveryFee</name>
+            <label>Doplačilo za plačilo po povzetju (€)</label>
+            <label lang="en-GB">Cash on delivery fee (EUR)</label>
+            <helpText>Znesek z DDV, ki se prišteje naročilu, ko kupec izbere plačilo po povzetju. Pri osebnem prevzemu se ne zaračuna. Na naročilu in na računu v Minimaxu je samostojna postavka. Vpišite 0, da se ne zaračuna.</helpText>
+            <helpText lang="en-GB">Gross amount added to the order when the customer picks cash on delivery. Not charged for a pickup in the shop. It is a separate line on the order and on the Minimax invoice. Enter 0 to switch it off.</helpText>
+            <defaultValue>1.5</defaultValue>
+        </input-field>
+
         <input-field type="bool" cache-relevant="true">
             <name>globalNotSellable</name>
             <label>Ni na prodaj (vsi izdelki)</label>

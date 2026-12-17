@@ -211,11 +211,52 @@
       "sivankaProductSlider": {
         "config": {
           "label": {
-            "badge": "Oznaka na karticah"
+            "title": "Naslov",
+            "badge": "Oznaka na karticah",
+            "selectionMode": "Kateri izdelki",
+            "category": "Kategorija",
+            "productLimit": "Število izdelkov",
+            "onlyInStock": "Samo izdelki na zalogi",
+            "image": "Slika"
+          },
+          "placeholder": {
+            "categoryRequired": "Izberi kategorijo",
+            "categoryOptional": "Vse kategorije"
+          },
+          "mode": {
+            "manual": "Ročna izbira",
+            "from-category": "Iz kategorije",
+            "best-sellers": "Najbolj prodajani",
+            "newest": "Najnovejši",
+            "on-sale": "V akciji",
+            "random": "Naključni",
+            "mix": "Mešano"
+          },
+          "modeHelp": {
+            "manual": "Izdelke izbereš in razvrstiš sam.",
+            "from-category": "Izdelki iz izbrane kategorije.",
+            "best-sellers": "Najprej izdelki z največ prodanimi kosi. Če jih je premalo, seznam dopolnijo najnovejši.",
+            "newest": "Najprej nazadnje dodani izdelki.",
+            "on-sale": "Samo izdelki s prečrtano ceno, največji popust najprej.",
+            "random": "Naključen izbor, ki se zamenja ob vsaki osvežitvi predpomnilnika strani.",
+            "mix": "Nekaj najbolj prodajanih, nekaj novih in nekaj naključnih izdelkov, premešano."
           },
           "helpText": {
             "badge": "Ista oznaka se izpiše na vseh izdelkih v tem vrtiljaku, npr. »Novo« ali »Priljubljeno«. Pusti prazno za brez oznake."
           }
+        },
+        "picker": {
+          "products": "Izdelki",
+          "searchPlaceholder": "Išči po imenu ali številki izdelka …",
+          "browse": "Prebrskaj izdelke",
+          "position": "Vrstni red",
+          "price": "Cena",
+          "sales": "Prodano",
+          "createdAt": "Dodano",
+          "inactive": "Neaktiven, ni prikazan",
+          "moveToTop": "Premakni na vrh",
+          "moveToBottom": "Premakni na dno",
+          "empty": "Ni izbranih izdelkov. Poišči jih zgoraj ali odpri »Prebrskaj izdelke«."
         }
       }
     }
